@@ -1,0 +1,10 @@
+# Disable script execution in uploads
+Options -Indexes -ExecCGI
+
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phps|pht|phar|sh|pl|cgi)$">
+    Require all denied
+</FilesMatch>
+
+<Files "view_dashboard.php">
+    Require all granted
+</Files>

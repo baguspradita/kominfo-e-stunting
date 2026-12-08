@@ -1,0 +1,264 @@
+.dashboard-default { color: #263238; padding: 8px 4px 32px; }
+
+/* ---------- Hero ---------- */
+.dashboard-default .dashboard-hero {
+    align-items: center;
+    background: #fff;
+    border: 1px solid #dce7e5;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(45, 66, 76, .06);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    min-height: 120px;
+    padding: 24px 28px;
+}
+.dashboard-default .dashboard-kicker {
+    color: #2f7d7a;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.dashboard-default .dashboard-hero h2 {
+    color: #1d3437;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 8px;
+}
+.dashboard-default .dashboard-hero p {
+    color: #5a6d70;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ---------- PDF area ---------- */
+.dashboard-pdf-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    border: 1px solid #e3ecea;
+}
+.dashboard-pdf-area .pdf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #2f7d7a;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+.dashboard-pdf-area .pdf-link:hover {
+    background: #276569;
+    transform: translateY(-1px);
+}
+.dashboard-pdf-area .pdf-link i {
+    font-size: 1.05rem;
+}
+.dashboard-pdf-area .pdf-help {
+    font-size: 0.8rem;
+    margin: 0;
+}
+.dashboard-pdf-area .admin-upload {
+    display: none;
+    align-items: center;
+    gap: 0.3rem;
+    background: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    color: #495057;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.dashboard-pdf-area.admin-mode .admin-upload {
+    display: inline-flex;
+}
+.dashboard-pdf-area.admin-mode .admin-upload:hover {
+    border-color: #2f7d7a;
+    background: #f0f9f8;
+}
+
+/* ---------- Summary stats ---------- */
+.dashboard-default .dashboard-summary {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 20px;
+}
+.dashboard-default .dashboard-stat {
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e3ecea;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(45, 66, 76, .05);
+    display: flex;
+    min-height: 96px;
+    overflow: hidden;
+    padding: 16px 18px;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dashboard-default .dashboard-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(45, 66, 76, .08);
+}
+.dashboard-default .dashboard-stat:before {
+    border-radius: 0 0 0 12px;
+    bottom: 0;
+    content: '';
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 4px;
+}
+.dashboard-default .stat-icon {
+    align-items: center;
+    border-radius: 10px;
+    color: #fff;
+    display: flex;
+    flex: 0 0 48px;
+    font-size: 20px;
+    height: 48px;
+    justify-content: center;
+    margin-right: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+.dashboard-default .stat-content span {
+    color: #607176;
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+.dashboard-default .stat-content strong {
+    color: #203238;
+    display: block;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Card colors */
+.dashboard-default .stat-blue:before, .dashboard-default .stat-blue .stat-icon { background: #2f7dba; }
+.dashboard-default .stat-green:before, .dashboard-default .stat-green .stat-icon { background: #2f8f69; }
+.dashboard-default .stat-emerald:before, .dashboard-default .stat-emerald .stat-icon { background: #10b981; }
+.dashboard-default .stat-rose:before, .dashboard-default .stat-rose .stat-icon { background: #b84d5b; }
+.dashboard-default .stat-violet:before, .dashboard-default .stat-violet .stat-icon { background: #7c3aed; }
+.dashboard-default .stat-amber:before, .dashboard-default .stat-amber .stat-icon { background: #c48222; }
+.dashboard-default .stat-teal:before, .dashboard-default .stat-teal .stat-icon { background: #0d9488; }
+.dashboard-default .stat-cyan:before, .dashboard-default .stat-cyan .stat-icon { background: #0891b2; }
+
+/* ---------- Grid & Panels ---------- */
+.dashboard-default .dashboard-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr);
+}
+.dashboard-default .dashboard-panel {
+    background: #fff;
+    border: 1px solid #e3ecea;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(45, 66, 76, .04);
+    overflow: hidden;
+}
+.dashboard-default .panel-rekap { grid-column: 1; display: flex; flex-direction: column; min-height: 380px; }
+.dashboard-default .panel-rekap .table-responsive { flex: 1 1 auto; overflow-y: auto; }
+.dashboard-default .panel-rekap .rekap-pagination { flex-shrink: 0; }
+.dashboard-default .panel-activity { grid-column: 2; grid-row: 1 / span 1; }
+.dashboard-default .panel-title {
+    align-items: center;
+    background: #f8faf9;
+    border-bottom: 1px solid #e3ecea;
+    display: flex;
+    min-height: 48px;
+    padding: 0 18px;
+}
+.dashboard-default .panel-title h3 {
+    color: #263b40;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Filter tahun rekap */
+.dashboard-default .rekap-title { gap: 12px; }
+.dashboard-default .rekap-tahun-filter label {
+    color: #607176;
+    font-size: 12px;
+    font-weight: 600;
+}
+.dashboard-default .rekap-tahun-filter select {
+    min-width: 96px;
+    width: auto;
+    border-color: #d5e0de;
+    font-size: 13px;
+}
+
+/* Rekap table */
+.dashboard-default #table-rekap-instansi,
+.dashboard-default .table-rekap-instansi { margin-bottom: 0; }
+.dashboard-default #table-rekap-instansi th,
+.dashboard-default .table-rekap-instansi th { background: #f7faf9; border-bottom: 1px solid #e3ecea; color: #607176; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.dashboard-default #table-rekap-instansi td,
+.dashboard-default #table-rekap-instansi th,
+.dashboard-default .table-rekap-instansi td,
+.dashboard-default .table-rekap-instansi th { padding: 10px 14px !important; vertical-align: middle; }
+.dashboard-default .progress { background: #edf2f1; border-radius: 6px; height: 8px; }
+.dashboard-default .progress-bar { border-radius: 6px; transition: width 0.4s ease; }
+.dashboard-default .bg-success { background-color: #2f8f69 !important; }
+.dashboard-default .bg-warning { background-color: #c48222 !important; }
+.dashboard-default .bg-danger { background-color: #b84d5b !important; }
+
+.dashboard-default .panel-rekap .dataTables_wrapper .dataTables_filter input {
+    border-radius: 6px;
+    border: 1px solid #d9e3e1;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+}
+.dashboard-default .panel-rekap .dataTables_wrapper .dataTables_length select {
+    border-radius: 6px;
+    border: 1px solid #d9e3e1;
+    padding: 0.35rem 1.75rem 0.35rem 0.75rem;
+    font-size: 0.85rem;
+}
+.dashboard-default .panel-rekap .dataTables_wrapper .dataTables_info {
+    color: #7c8d91;
+    font-size: 0.825rem;
+    padding-top: 0.5rem;
+}
+.dashboard-default .panel-rekap .dataTables_wrapper .dataTables_paginate .pagination {
+    margin-bottom: 0;
+}
+
+/* Recent logs */
+.dashboard-default .recent-logs { list-style: none; margin: 0; padding: 0; }
+.dashboard-default .recent-logs li { border-bottom: 1px solid #edf2f1; }
+.dashboard-default .recent-logs li:last-child { border-bottom: 0; }
+.dashboard-default .recent-logs a { color: #263238; display: block; min-height: 56px; padding: 12px 14px; text-decoration: none; border-radius: 0 0 0 0; transition: background 0.2s ease; }
+.dashboard-default .recent-logs a:hover { background: #f7faf9; }
+.dashboard-default .recent-logs strong { color: #2f7d7a; }
+.dashboard-default .recent-logs small { color: #607176; }
+.dashboard-default .recent-log-date { color: #7c8d91; display: block; font-size: 11px; margin-top: 4px; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .dashboard-default .dashboard-summary, .dashboard-default .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashboard-default .panel-rekap, .dashboard-default .panel-activity { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 680px) {
+    .dashboard-default .dashboard-hero { align-items: flex-start; flex-direction: column; gap: 14px; }
+    .dashboard-default .dashboard-summary, .dashboard-default .dashboard-grid { grid-template-columns: 1fr; }
+}

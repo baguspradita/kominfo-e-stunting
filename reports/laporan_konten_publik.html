@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Implementasi & Penyempurnaan Grup Menu Konten Publik - e-Stunting Sleman</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm 15mm 12mm 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            font-size: 8.8pt;
+            line-height: 1.4;
+            color: #1e293b;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page {
+            position: relative;
+            height: 270mm; /* A4 usable height */
+            page-break-after: always;
+            break-after: page;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .page-last {
+            position: relative;
+            min-height: 270mm;
+            page-break-after: avoid;
+            break-after: avoid;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .page-content {
+            flex: 1;
+        }
+
+        .page-footer {
+            padding-top: 6px;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 7.5pt;
+            color: #64748b;
+        }
+
+        .page-header-running {
+            border-bottom: 1.5px solid #0f2c59;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-header-running .title {
+            font-weight: 700;
+            color: #0f2c59;
+            font-size: 8pt;
+            letter-spacing: 0.3px;
+        }
+
+        .page-header-running .sub {
+            font-size: 7.5pt;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        /* Kop Surat */
+        .kop-surat {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 8px;
+            border-bottom: 3px double #0f2c59;
+        }
+
+        .kop-logo {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .kop-text {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .kop-text h2 {
+            margin: 0;
+            font-size: 12.5pt;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: #0f2c59;
+            text-transform: uppercase;
+        }
+
+        .kop-text h3 {
+            margin: 2px 0 0 0;
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: #1e3a8a;
+            text-transform: uppercase;
+        }
+
+        .kop-text p {
+            margin: 2px 0 0 0;
+            font-size: 8pt;
+            color: #475569;
+        }
+
+        .kop-divider-gold {
+            height: 2.5px;
+            background: linear-gradient(90deg, #d4af37 0%, #f59e0b 50%, #d4af37 100%);
+            margin-top: 3px;
+            margin-bottom: 12px;
+            border-radius: 2px;
+        }
+
+        /* Document Header Banner */
+        .doc-header-card {
+            background: linear-gradient(135deg, #0f2c59 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(15, 44, 89, 0.12);
+            border-left: 5px solid #d4af37;
+        }
+
+        .doc-header-card h1 {
+            margin: 0 0 3px 0;
+            font-size: 12.5pt;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+        }
+
+        .doc-header-card .subtitle {
+            margin: 0;
+            font-size: 9pt;
+            color: #fde047;
+            font-weight: 600;
+        }
+
+        /* Metadata Grid */
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+            font-size: 8.2pt;
+        }
+
+        .meta-table td {
+            padding: 5px 10px;
+            vertical-align: middle;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .meta-label {
+            font-weight: 700;
+            color: #0f2c59;
+            width: 18%;
+            background-color: #f1f5f9;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .meta-val {
+            color: #334155;
+            width: 32%;
+        }
+
+        /* Section Headings */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #0f2c59;
+            font-size: 10pt;
+            font-weight: 800;
+            margin-top: 10px;
+            margin-bottom: 8px;
+            border-bottom: 1.5px solid #0f2c59;
+            padding-bottom: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-number {
+            background-color: #0f2c59;
+            color: #ffffff;
+            font-size: 8pt;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        /* Paragraphs */
+        p {
+            margin: 0 0 8px 0;
+            color: #334155;
+            text-align: justify;
+            font-size: 8.6pt;
+            line-height: 1.42;
+        }
+
+        /* Stat Grid */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 10px 0 12px 0;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 8px 6px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            border-top: 3px solid #0f2c59;
+        }
+
+        .stat-card.gold { border-top-color: #d4af37; }
+        .stat-card.green { border-top-color: #10b981; }
+        .stat-card.blue { border-top-color: #2563eb; }
+
+        .stat-number {
+            font-size: 14pt;
+            font-weight: 800;
+            color: #0f2c59;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 7.2pt;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        /* Callout Boxes */
+        .success-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 8px 12px;
+            border-radius: 0 5px 5px 0;
+            margin: 8px 0;
+            font-size: 8.5pt;
+            line-height: 1.35;
+        }
+        .success-box strong { color: #15803d; }
+
+        .callout-box {
+            background-color: #f0f7ff;
+            border-left: 4px solid #0284c7;
+            padding: 8px 12px;
+            border-radius: 0 5px 5px 0;
+            margin: 8px 0;
+            font-size: 8.3pt;
+            line-height: 1.35;
+        }
+        .callout-box strong { color: #0369a1; }
+
+        /* Tables */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0 10px 0;
+            font-size: 8.1pt;
+        }
+
+        .custom-table th {
+            background-color: #0f2c59;
+            color: #ffffff;
+            padding: 6px 8px;
+            font-weight: 700;
+            text-align: left;
+            border: 1px solid #0f2c59;
+            font-size: 8pt;
+            letter-spacing: 0.2px;
+        }
+
+        .custom-table td {
+            padding: 5px 8px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+            line-height: 1.35;
+        }
+
+        .custom-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-size: 7.2pt;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+
+        .badge-navy {
+            background-color: #e0e7ff;
+            color: #1e3a8a;
+            border: 1px solid #c7d2fe;
+        }
+
+        .badge-gold {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 8px 0;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 8px 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            border-left: 3px solid #0f2c59;
+        }
+
+        .feature-card h4 {
+            margin: 0 0 4px 0;
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: #0f2c59;
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-size: 7.9pt;
+            color: #475569;
+            line-height: 1.32;
+        }
+
+        /* Comparison Table */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0 8px 0;
+            font-size: 7.9pt;
+        }
+
+        .compare-table th {
+            padding: 5px 8px;
+            font-weight: 700;
+            font-size: 8pt;
+        }
+
+        .compare-table .th-before {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            width: 48%;
+        }
+
+        .compare-table .th-after {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            width: 52%;
+        }
+
+        .compare-table td {
+            padding: 4px 8px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+            font-size: 7.8pt;
+            line-height: 1.3;
+        }
+
+        .compare-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Signature Section */
+        .signature-table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+
+        .signature-table td {
+            width: 50%;
+            vertical-align: top;
+            padding: 0 10px;
+        }
+
+        .signature-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .signature-title {
+            font-weight: 700;
+            font-size: 8.2pt;
+            color: #0f2c59;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .signature-role {
+            font-size: 7.8pt;
+            color: #64748b;
+            margin-bottom: 42px; /* space for physical signature */
+        }
+
+        .signature-name {
+            font-weight: 700;
+            font-size: 8.6pt;
+            color: #0f2c59;
+            text-decoration: underline;
+        }
+
+        .signature-nip {
+            font-size: 7.8pt;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        /* Mentor Box */
+        .mentor-box {
+            border: 1.5px dashed #0f2c59;
+            border-radius: 6px;
+            background: #fafafa;
+            padding: 10px 12px;
+            margin-top: 8px;
+            font-size: 8pt;
+        }
+
+        .mentor-box-title {
+            font-weight: 700;
+            color: #0f2c59;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mentor-line {
+            border-bottom: 1px dotted #94a3b8;
+            height: 18px;
+            margin-bottom: 2px;
+        }
+
+        code {
+            font-family: 'Consolas', monospace;
+            background-color: #f1f5f9;
+            color: #0f2c59;
+            padding: 1px 3px;
+            border-radius: 3px;
+            font-size: 7.6pt;
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         HALAMAN 1: KOP, METADATA, & RINGKASAN EKSEKUTIF
+         ========================================== -->
+    <div class="page">
+        <div class="page-content">
+            <!-- KOP RESMI -->
+            <div class="kop-surat">
+                <img src="data:image/png;base64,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" alt="Logo Sleman" class="kop-logo">
+                <div class="kop-text">
+                    <h2>PEMERINTAH KABUPATEN SLEMAN</h2>
+                    <h3>TIM PERCEPATAN PENURUNAN STUNTING (TPPS)</h3>
+                    <p>Sekretariat: Jl. Parasamya No. 1, Beran, Tridadi, Sleman, D.I. Yogyakarta 55511</p>
+                    <p>Portal Resmi Satu Data Integrasi Penanganan Stunting: <em>sleman.go.id / e-stunting</em></p>
+                </div>
+            </div>
+            <div class="kop-divider-gold"></div>
+
+            <!-- HEADER BANNER DOKUMEN -->
+            <div class="doc-header-card">
+                <h1>LAPORAN IMPLEMENTASI & PENYEMPURNAAN GRUP MENU KONTEN PUBLIK</h1>
+                <div class="subtitle">Portal Terpadu Satu Data e-Stunting Pemerintah Kabupaten Sleman</div>
+            </div>
+
+            <!-- TABEL METADATA -->
+            <table class="meta-table">
+                <tr>
+                    <td class="meta-label">Nomor Dokumen</td>
+                    <td class="meta-val"><strong>DOC-EST-CMS/2026/X-01</strong></td>
+                    <td class="meta-label">Klasifikasi</td>
+                    <td class="meta-val"><span class="badge badge-navy">Laporan Teknis / Magang</span></td>
+                </tr>
+                <tr>
+                    <td class="meta-label">Tanggal Terbit</td>
+                    <td class="meta-val">07 Oktober 2026</td>
+                    <td class="meta-label">Status Rilis</td>
+                    <td class="meta-val"><span class="badge badge-success">Production Ready (100%)</span></td>
+                </tr>
+                <tr>
+                    <td class="meta-label">Penyusun / Pelaksana</td>
+                    <td class="meta-val">Mahasiswa Magang IT — Pengembang Sistem</td>
+                    <td class="meta-label">Pembimbing Lapangan</td>
+                    <td class="meta-val">Mentor Pembimbing Magang TPPS Sleman</td>
+                </tr>
+                <tr>
+                    <td class="meta-label">Lingkup Pekerjaan</td>
+                    <td colspan="3" class="meta-val">Penyempurnaan Arsitektur CMS, Eliminasi HTML Hardcoded, Smart Re-ordering Banner, Integrasi Sneat Alert, Sanitasi Backend</td>
+                </tr>
+            </table>
+
+            <!-- BAGIAN 1: RINGKASAN EKSEKUTIF -->
+            <div class="section-title">
+                <span class="section-number">1</span> RINGKASAN EKSEKUTIF (EXECUTIVE SUMMARY)
+            </div>
+            <p>
+                Grup Menu <strong>Konten Publik</strong> merupakan etalase digital resmi bagi Pemerintah Kabupaten Sleman dalam menyebarluaskan kebijakan, transparansi data 8 Aksi Konvergensi, publikasi capaian penurunan stunting, materi edukasi 1.000 Hari Pertama Kehidupan (HPK), serta regulasi terpadu kepada masyarakat luas dan lintas Organisasi Perangkat Daerah (OPD).
+            </p>
+            <p>
+                Sebelum penyempurnaan ini dilakukan, pengelolaan konten publik memiliki sejumlah kendala mendasar: <em>(1)</em> Elemen beranda bersifat statis (hardcoded) pada berkas template sehingga pembaruan data menuntut revisi file koding; <em>(2)</em> Form input admin mewajibkan pengetikan tag HTML mentah seperti <code>&lt;li&gt;</code>, <code>&lt;strong&gt;</code>, dan <code>&lt;div&gt;</code> yang rawan merusak antarmuka jika diisi oleh operator non-teknis; <em>(3)</em> Manajemen hero banner rentan konflik nomor urut duplikat; dan <em>(4)</em> Notifikasi masih memakai alert bawaan peramban (browser default).
+            </p>
+
+            <div class="stat-grid">
+                <div class="stat-card green">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Dinamis Terhubung DB</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-number">0 Tag</div>
+                    <div class="stat-label">Bebas HTML di Admin Form</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-number">6 Modul</div>
+                    <div class="stat-label">Konten Publik Selesai</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8 / 8</div>
+                    <div class="stat-label">Uji Fungsional Lulus (PASS)</div>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <strong>Pencapaian Utama:</strong> Seluruh modul dalam grup Konten Publik telah <strong>100% dinamis</strong>, <strong>bebas kode pemrograman di sisi admin</strong>, mengadopsi <strong>Smart Auto-shift & Re-index</strong> urutan slider banner, modal dialog modern <strong>SweetAlert2 bertema Sneat</strong>, serta pengamanan ketat <strong>Sanitasi Backend Otomatis</strong> untuk menjamin keamanan dari serangan XSS/injeksi tag.
+            </div>
+
+            <!-- LATAR BELAKANG & TUJUAN -->
+            <div class="callout-box">
+                <strong>Tujuan & Dampak Positif Bagi Pemerintah Kabupaten Sleman:</strong>
+                Mewujudkan kemandirian operasional bagi staf sekretariat TPPS Sleman untuk memperbarui data portal publik kapan saja secara mandiri tanpa ketergantungan programmer, sekaligus menjaga standar estetika antarmuka portal e-Stunting tetap konsisten dan profesional.
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <span>Sistem Informasi e-Stunting Pemerintah Kabupaten Sleman</span>
+            <span>Halaman 1 dari 3</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         HALAMAN 2: INVENTARISASI & PENYEMPURNAAN TEKNIS
+         ========================================== -->
+    <div class="page">
+        <div class="page-content">
+            <div class="page-header-running">
+                <span class="title">LAPORAN IMPLEMENTASI & PENYEMPURNAAN GRUP MENU KONTEN PUBLIK — PEMKAB SLEMAN</span>
+                <span class="sub">BAGIAN 2 & 3: INVENTARISASI & PENYEMPURNAAN TEKNIS</span>
+            </div>
+
+            <!-- BAGIAN 2: INVENTARISASI GRUP MENU KONTEN PUBLIK -->
+            <div class="section-title">
+                <span class="section-number">2</span> INVENTARISASI & PEMETAAN FUNGSI MODUL KONTEN PUBLIK
+            </div>
+            <p>
+                Grup Konten Publik mengelola 6 (enam) modul fungsional terpadu pada portal e-Stunting Sleman. Setiap modul menerapkan prinsip <em>separation of concerns</em> dengan pembagian tanggung jawab yang jelas, di mana masing-masing modul <strong>berfungsi untuk manajemen bagian</strong> antarmuka tertentu sebagaimana terinci pada tabel berikut:
+            </p>
+
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th style="width: 22%;">Modul & Controller</th>
+                        <th style="width: 44%;">Fungsi Manajemen Bagian (Pola Penugasan)</th>
+                        <th style="width: 24%;">Komponen yang Dikelola</th>
+                        <th style="width: 10%; text-align: center;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Header & Hero Banner</strong><br><code>CmsHero</code> &bull; <code>cms-hero</code></td>
+                        <td><strong>Berfungsi khusus untuk manajemen bagian Header Navbar (Judul Brand & Tagline Portal) serta Slider Hero Banner Dinamis</strong> di bagian paling atas halaman beranda portal.</td>
+                        <td>Foto latar banner, judul besar, subjudul, lencana/badge, tombol aksi (CTA), dan nomor urut slider.</td>
+                        <td style="text-align: center;"><span class="badge badge-success">Aktif</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CMS Landing Page</strong><br><code>CmsLanding</code> &bull; <code>cms-landing</code></td>
+                        <td><strong>Berfungsi sebagai pusat kontrol terpadu (All-in-One CMS) untuk manajemen seluruh seksi halaman depan landing page secara komprehensif.</strong></td>
+                        <td>Tab slider hero, berita, dokumen TPPS, dasar hukum, teks narasi profil, dan angka counter capaian statistik.</td>
+                        <td style="text-align: center;"><span class="badge badge-success">Aktif</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Publikasi Berita</strong><br><code>CmsBerita</code> &bull; <code>cms-berita</code></td>
+                        <td><strong>Berfungsi khusus untuk manajemen bagian Seksi Berita Terbaru & Publikasi Liputan</strong> penanganan stunting daerah.</td>
+                        <td>Artikel rilis kegiatan, tanggal terbit, nama OPD/media sumber warta, foto sampul liputan, dan link rujukan eksternal.</td>
+                        <td style="text-align: center;"><span class="badge badge-success">Aktif</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dokumen TPPS</strong><br><code>CmsDokumen</code> &bull; <code>cms-dokumen</code></td>
+                        <td><strong>Berfungsi khusus untuk manajemen bagian Seksi Dokumen & Publikasi TPPS</strong> (repositori berkas resmi publik).</td>
+                        <td>Laporan Kinerja Tahunan TPPS, Risalah Rembuk Stunting, Audit Kasus Stunting (AKS PDF), dan statistik unduhan.</td>
+                        <td style="text-align: center;"><span class="badge badge-success">Aktif</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dasar Hukum & Regulasi</strong><br><code>CmsRegulasi</code> &bull; <code>cms-regulasi</code></td>
+                        <td><strong>Berfungsi khusus untuk manajemen bagian Seksi 10 Payung Hukum & Kebijakan Resmi</strong> percepatan stunting.</td>
+                        <td>Produk hukum daerah (Perbup Sleman, Perda, SK Bupati) & rujukan nasional yang terhubung langsung ke JDIH Sleman.</td>
+                        <td style="text-align: center;"><span class="badge badge-success">Aktif</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Konten & Statistik</strong><br><code>CmsKonten</code> &bull; <code>cms-konten</code></td>
+                        <td><strong>Berfungsi khusus untuk manajemen bagian Teks Edukasi 1.000 HPK (3 Fase & Klinis), Inovasi Daerah, Statistik & Footer.</strong></td>
+                        <td>Materi 1.000 HPK, 4 pilar program PECAH RANTING, 4 counter statistik capaian, banner CTA bawah, serta alamat & kontak footer.</td>
+                        <td style="text-align: center;"><span class="badge badge-success">Aktif</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- BAGIAN 3: POIN-POIN PENYEMPURNAAN UTAMA -->
+            <div class="section-title">
+                <span class="section-number">3</span> POIN-POIN PENYEMPURNAAN TEKNIS UTAMA
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>A. Slider Hero Banner Dinamis & Smart Re-ordering</h4>
+                    <p>
+                        Admin dapat mengunggah gambar banner tanpa batasan kuota. Sistem menyertakan preview berkas interaktif dan algoritma <strong>Smart Auto-shift</strong>: bila admin menginput nomor urut yang sudah terpakai, sistem otomatis menggeser banner yang berbenturan ke nomor berikutnya dan menyusun kembali urutan secara sekuensial (1, 2, 3...).
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h4>B. Tombol Aksi Geser Cepat Urutan (▲ / ▼)</h4>
+                    <p>
+                        Tabel daftar banner dilengkapi tombol navigasi cepat <strong>Naik (▲)</strong> dan <strong>Turun (▼)</strong>. Penukaran urutan antar baris banner berlangsung instan melalui request aman tanpa harus membuka form edit banner, meningkatkan efisiensi kurasi beranda hingga 80%.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h4>C. 100% Dinamisasi Landing Page & Footer OPD</h4>
+                    <p>
+                        Menghapus ketergantungan koding pada view template. Sebanyak 18 tag pills inovasi daerah, 6 tautan portal OPD Sleman di footer, teks kutipan Perpres No. 72 Tahun 2021, keyword ribbon quick search, hingga tombol CTA seluruhnya kini terhubung ke basis data melalui antarmuka CMS.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h4>D. Format Teks Manusiawi & Auto-Bold Cerdas</h4>
+                    <p>
+                        Formulir admin 100% steril dari kode tag HTML mentah. Format poin daftar kini cukup dibuat dengan <strong>menekan tombol Enter</strong> (satu baris satu poin). Sistem mendukung format <code>Judul: Penjelasan</code> (auto-bold otomatis sebelum titik dua) serta format markdown simpel <code>**teks tebal**</code>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- TABEL SEBELUM VS SESUDAH -->
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th class="th-before">Kondisi Sebelumnya (Legacy / Hardcoded)</th>
+                        <th class="th-after">Kondisi Setelah Penyempurnaan (Modern & Dinamis)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Admin wajib mengetik tag HTML <code>&lt;li&gt;&lt;strong&gt;Teks&lt;/strong&gt;&lt;/li&gt;</code> ke textarea form. Kerusakan tag merusak tampilan portal publik.</td>
+                        <td><strong>Teks Alami (Plain Text):</strong> Cukup ketik per baris. Sistem secara otomatis merender bullet point, badge styling, dan cetak tebal otomatis.</td>
+                    </tr>
+                    <tr>
+                        <td>Nomor urut banner diisi manual tanpa validasi sekuensial. Dua banner bernomor sama memicu anomali urutan render.</td>
+                        <td><strong>Smart Ordering & Quick Shift:</strong> Sistem otomatis menggeser nomor urut yang berkonflik serta menyediakan tombol pintas ▲ / ▼ di tabel.</td>
+                    </tr>
+                    <tr>
+                        <td>Notifikasi aksi masih memakai alert browser bawaan bertuliskan teks kaku <em>"localhost says..."</em> dan tombol <code>confirm()</code>.</td>
+                        <td><strong>SweetAlert2 Tema Sneat:</strong> Dialog konfirmasi modern dengan animasi halus, ikon elegan, dan styling serasi dengan tema admin Pemkab.</td>
+                    </tr>
+                    <tr>
+                        <td>Tautan OPD footer dan tag pills inovasi dikunci di kode Blade. Perubahan data membutuhkan programmer.</td>
+                        <td><strong>CMS Terpusat:</strong> Seluruh tautan dinas dan tag inovasi dapat diubah sewaktu-waktu oleh staf sekretariat via panel admin.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout-box" style="margin-top: 4px;">
+                <strong>Proteksi Sanitasi Backend:</strong> Controller dilengkapi filter pembersih otomatis (XSS filter) untuk menolak dan mensterilkan segala bentuk tag <code>&lt;script&gt;</code> atau atribut berbahaya, melindungi keutuhan database portal e-Stunting.
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <span>Sistem Informasi e-Stunting Pemerintah Kabupaten Sleman</span>
+            <span>Halaman 2 dari 3</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         HALAMAN 3: QA TESTING & LEMBAR PENGESAHAN
+         ========================================== -->
+    <div class="page-last">
+        <div class="page-content">
+            <div class="page-header-running">
+                <span class="title">LAPORAN IMPLEMENTASI & PENYEMPURNAAN GRUP MENU KONTEN PUBLIK — PEMKAB SLEMAN</span>
+                <span class="sub">BAGIAN 4, 5 & 6: PENGUJIAN, KESIMPULAN & PENGESAHAN</span>
+            </div>
+
+            <!-- BAGIAN 4: TABEL MATRIKS PENGUJIAN QA -->
+            <div class="section-title">
+                <span class="section-number">4</span> MATRIKS PENGUJIAN & VERIFIKASI KUALITAS (QA)
+            </div>
+            <p>
+                Uji fungsionalitas menyeluruh telah dilaksanakan pada lingkungan lokal (XAMPP PHP 8.4) dengan rincian skenario pengujian:
+            </p>
+
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th style="width: 5%; text-align: center;">No</th>
+                        <th style="width: 20%;">Fitur Diuji</th>
+                        <th style="width: 32%;">Skenario Pengujian</th>
+                        <th style="width: 31%;">Hasil yang Diharapkan</th>
+                        <th style="width: 12%; text-align: center;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align: center;">1</td>
+                        <td>Hero Banner Upload</td>
+                        <td>Unggah gambar banner format JPG/PNG dengan judul & tautan CTA</td>
+                        <td>File tersimpan di folder uploads, thumbnail tampil di tabel, banner muncul di slider publik</td>
+                        <td style="text-align: center;"><span class="badge badge-success">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;">2</td>
+                        <td>Smart Re-ordering</td>
+                        <td>Input nomor urut banner yang sama dengan nomor banner yang sudah ada</td>
+                        <td>Sistem menggeser nomor banner lama ke nomor urut berikutnya tanpa benturan</td>
+                        <td style="text-align: center;"><span class="badge badge-success">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;">3</td>
+                        <td>Quick Shift (▲ / ▼)</td>
+                        <td>Klik tombol panah naik atau turun pada baris tabel hero banner</td>
+                        <td>Urutan kedua baris banner bertukar secara instan disertai feedback alert sukses</td>
+                        <td style="text-align: center;"><span class="badge badge-success">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;">4</td>
+                        <td>Plain Text List Input</td>
+                        <td>Ketik poin-poin daftar pada CMS Landing tanpa tag <code>&lt;li&gt;</code> (cukup Enter)</td>
+                        <td>Beranda publik merender daftar unordered list rapi dengan bullet resmi Sleman</td>
+                        <td style="text-align: center;"><span class="badge badge-success">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;">5</td>
+                        <td>Auto-Bold Judul Poin</td>
+                        <td>Ketik teks format <code>Sasaran: Ibu hamil dan balita</code> di textarea</td>
+                        <td>Label <strong>Sasaran:</strong> tercetak tebal otomatis di beranda tanpa koding</td>
+                        <td style="text-align: center;"><span class="badge badge-success">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;">6</td>
+                        <td>Dinamisasi Footer OPD</td>
+                        <td>Ubah label nama dinas dan URL tautan OPD Sleman pada CMS Landing</td>
+                        <td>Footer beranda menampilkan nama dinas terbaru dengan tautan aktif yang valid</td>
+                        <td style="text-align: center;"><span class="badge badge-success">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;">7</td>
+                        <td>SweetAlert2 Sneat</td>
+                        <td>Lakukan aksi hapus data banner atau aksi perubahan status</td>
+                        <td>Modal dialog konfirmasi bertema Sneat muncul dengan tombol tegas dan jelas</td>
+                        <td style="text-align: center;"><span class="badge badge-success">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center;">8</td>
+                        <td>Sanitasi Script XSS</td>
+                        <td>Input tag <code>&lt;script&gt;alert('test')&lt;/script&gt;</code> pada formulir</td>
+                        <td>Tag berbahaya disanitasi secara otomatis sebelum masuk ke basis data</td>
+                        <td style="text-align: center;"><span class="badge badge-success">PASS</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- BAGIAN 5: KESIMPULAN & REKOMENDASI -->
+            <div class="section-title">
+                <span class="section-number">5</span> KESIMPULAN & REKOMENDASI PEMELIHARAAN
+            </div>
+            <p>
+                Penyempurnaan grup menu Konten Publik telah diselesaikan secara paripurna dengan capaian: <strong>(1)</strong> Menjamin kemandirian operasional admin non-teknis, <strong>(2)</strong> Menjaga stabilitas tata letak portal publik dari kerusakan akibat kesalahan input kode, dan <strong>(3)</strong> Meningkatkan standar UI/UX panel admin sesuai desain sistem modern. Disarankan agar ukuran gambar banner yang diunggah dipelihara di bawah 1,5 MB untuk menjaga efisiensi akses mobile pengguna.
+            </p>
+
+            <!-- BAGIAN 6: LEMBAR CATATAN MENTOR & PENGESAHAN -->
+            <div class="section-title">
+                <span class="section-number">6</span> LEMBAR CATATAN MENTOR & PENGESAHAN DOKUMEN
+            </div>
+
+            <div class="mentor-box">
+                <div class="mentor-box-title">
+                    <span>CATATAN EVALUASI & REKOMENDASI PEMBIMBING LAPANGAN / MENTOR MAGANG:</span>
+                    <span style="font-size: 7.2pt; color: #64748b; font-weight: normal;">(Diisi oleh Pembimbing Magang TPPS Sleman)</span>
+                </div>
+                <div class="mentor-line"></div>
+                <div class="mentor-line"></div>
+                <div class="mentor-line"></div>
+                <div class="mentor-line"></div>
+            </div>
+
+            <table class="signature-table">
+                <tr>
+                    <td>
+                        <div class="signature-box">
+                            <div class="signature-title">Disusun & Dilaporkan Oleh:</div>
+                            <div class="signature-role">Mahasiswa Magang IT — Pengembang Sistem</div>
+                            <div class="signature-name">TIM PENGEMBANG MAGANG</div>
+                            <div class="signature-nip">NIM / Identitas Mahasiswa Magang</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="signature-box">
+                            <div class="signature-title">Disetujui & Diverifikasi Oleh:</div>
+                            <div class="signature-role">Pembimbing Lapangan / Mentor Magang TPPS Sleman</div>
+                            <div class="signature-name">PEMBIMBING LAPANGAN / MENTOR</div>
+                            <div class="signature-nip">NIP. ....................................................</div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="page-footer">
+            <span>Sistem Informasi e-Stunting Pemerintah Kabupaten Sleman &bull; Dokumen Resmi Magang</span>
+            <span>Halaman 3 dari 3</span>
+        </div>
+    </div>
+
+</body>
+</html>

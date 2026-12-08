@@ -1,0 +1,229 @@
+<div class="{{module_id_class}}">
+    <div class="card">
+        <div class="card-header">
+            <h5>Sumber Data</h5>
+        </div>
+        <div class="card-body">
+            <table id="datatable_fixed_column" class="table table-striped table-bordered" width="100%">
+                <thead>
+                    <tr>
+                        <th data-class="expand">No</th>
+                        <th data-class="expand" style="width:120px">Aksi</th>
+                        <th data-class="expand">Kode Sumber Data</th>
+                        <th data-class="expand">Sumber Data</th>
+                        <th data-class="expand">indikator_terlibat</th>
+                    </tr>
+                </thead>
+                <tbody id="bodiku"></tbody>
+            </table>
+        </div>
+    </div>
+
+<!-- Modal Input -->
+<div id="myModal" class="modal fade" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tambah Data</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="form_input">
+                <div class="modal-body">
+                    <input type="hidden" name="id">
+                    <div class="form-group">
+                        <label class="form-label"><strong>Kode Sumber Data</strong></label>
+                        <div>
+                            <input type="text" class="form-control" name="kode_sumberdata">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><strong>Sumber Data</strong></label>
+                        <div>
+                            <input type="text" class="form-control" name="nama_sumberdata">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="header">
+                            <h2 class="mt-3">Tabel data per bulan</h2>
+                        </div>
+                        <div style="margin: 10px 0 20px 0">
+                            <div class="form-group row">
+                                <label class="col-sm-1 col-form-label"><strong>tahun</strong></label>
+                                <div class="col-md-5">
+                                    <select class="form-select cbTahun" name="tahun">
+                                    </select>
+                                </div>
+                            </div>
+                            <table class="table table-bordered" style="width: 100%; margin: 20px 0 0 0">
+                                <thead>
+                                    <tr class="bg-light">
+                                        <th width="15%" style="text-align: right;">bulan</th>
+                                        <th>Data</th>
+                                        <th>Keterangan</th>
+                                        <th>Dikunci</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th style="text-align: right;">Januari</th>
+                                        <td><input type="text" class="form-control data1" name="data1"></td>
+                                        <td><textarea class="form-control ket1" name="ket1" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci1" name="dikunci1"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right;">Februari</th>
+                                        <td><input type="text" class="form-control data2" name="data2"></td>
+                                        <td><textarea class="form-control ket2" name="ket2" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci2" name="dikunci2"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right; color:#00a7d0">Maret [TW-1]</th>
+                                        <td><input type="text" class="form-control data3" name="data3"></td>
+                                        <td><textarea class="form-control ket3" name="ket3" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci3" name="dikunci3"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right;">April</th>
+                                        <td><input type="text" class="form-control data4" name="data4"></td>
+                                        <td><textarea class="form-control ket4" name="ket4" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci4" name="dikunci4"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right;">Mei</th>
+                                        <td><input type="text" class="form-control data5" name="data5"></td>
+                                        <td><textarea class="form-control ket5" name="ket5" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci5" name="dikunci5"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right; color:#00a7d0">Juni [TW-2]</th>
+                                        <td><input type="text" class="form-control data6" name="data6"></td>
+                                        <td><textarea class="form-control ket6" name="ket6" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci6" name="dikunci6"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right;">Juli</th>
+                                        <td><input type="text" class="form-control data7" name="data7"></td>
+                                        <td><textarea class="form-control ket7" name="ket7" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci7" name="dikunci7"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right;">Agustus</th>
+                                        <td><input type="text" class="form-control data8" name="data8"></td>
+                                        <td><textarea class="form-control ket8" name="ket8" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci8" name="dikunci8"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right; color:#00a7d0">September [TW-3]</th>
+                                        <td><input type="text" class="form-control data9" name="data9"></td>
+                                        <td><textarea class="form-control ket9" name="ket9" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci9" name="dikunci9"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right;">Oktober</th>
+                                        <td><input type="text" class="form-control data10" name="data10"></td>
+                                        <td><textarea class="form-control ket10" name="ket10" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci10" name="dikunci10"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right;">November</th>
+                                        <td><input type="text" class="form-control data11" name="data11"></td>
+                                        <td><textarea class="form-control ket11" name="ket11" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci11" name="dikunci11"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: right; color:#00a7d0">Desember [TW-4]</th>
+                                        <td><input type="text" class="form-control data12" name="data12"></td>
+                                        <td><textarea class="form-control ket12" name="ket12" rows="1"></textarea></td>
+                                        <td><input type="checkbox" class="form-check-input dikunci12" name="dikunci12"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btSimpan btn btn-primary">Simpan</button>
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    td.highlight2 {
+        background-color: #dff5fc !important;
+    }
+
+    #myModalViewData .form-group {
+        margin-bottom: 1rem;
+    }
+
+    #myModalViewData .header h2 {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    #myModalViewData .modal-dialog {
+        max-width: 95%;
+        width: 95%;
+    }
+
+    #myModal .modal-dialog-scrollable .modal-content {
+        max-height: calc(100vh - 3.5rem);
+        overflow: hidden;
+    }
+
+    #myModal .modal-dialog-scrollable .modal-body {
+        overflow-y: auto;
+        max-height: 70vh;
+    }
+</style>
+
+<!-- Modal Detail -->
+<div id="myModalViewData" class="modal fade" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Lihat Data</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="form_input2">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Kode Sumber Data</strong></label>
+                        <input type="text" class="form-control" readonly name="kode_sumberdata">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Sumber Data</strong></label>
+                        <input type="text" readonly class="form-control" name="nama_sumberdata">
+                    </div>
+                    <div class="col-md-12">
+                        <div class="header">
+                            <h2>Tabel data per bulan</h2>
+                        </div>
+                        <div style="margin: 20px 0 20px 0">
+                            <table class="table table-striped" id="tabel_data_bulan" width="100%"></table>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Modal Loading -->
+<div id="myModalLoading" class="modal fade" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <i class="bx bx-loader bx-spin bx-lg"></i>
+                <span class="ms-2">Loading</span>
+            </div>
+        </div>
+    </div>
+</div>

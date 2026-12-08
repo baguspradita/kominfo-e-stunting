@@ -1,0 +1,93 @@
+<style>
+    .rekap-matrik .card-header {
+        gap: 1rem;
+    }
+
+    .rekap-matrik .table th {
+        color: #566a7f;
+        background: #f5f5f9;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .rekap-matrik .table td {
+        vertical-align: middle;
+    }
+
+    .rekap-matrik .dt-toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        margin-top: 0.5rem;
+    }
+
+    .rekap-matrik .dt-toolbar-actions .btn {
+        margin: 0 !important;
+        min-height: 32px;
+        padding: 0.375rem 0.75rem;
+        font-size: 0.8125rem;
+        line-height: 1.2;
+    }
+
+    .rekap-matrik .dataTables_length label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0;
+    }
+
+    .rekap-matrik .dataTables_length select {
+        width: auto;
+        min-width: 82px;
+        display: inline-block;
+        color: #566a7f;
+        background-color: #fff;
+    }
+
+    .rekap-matrik .btn-xs {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+
+    .rekap-matrik .btn-xs i {
+        font-size: 1rem;
+    }
+</style>
+
+<div class="{{module_id_class}} rekap-matrik generated-crud">
+
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h5 class="mb-0">Rekap Matriks</h5>
+                <small class="text-muted">Rekapitulasi jumlah data pilah per instansi.</small>
+            </div>
+        </div>
+        <div class="card-body">
+            <div>
+                <table id="datatable_fixed_column" class="table table-hover table-striped" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th data-class="expand">No</th>
+                            <th data-class="expand">Instansi</th>
+                            <th data-class="expand" style="width:120px">Jumlah</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodiku"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="overlay">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+</div>

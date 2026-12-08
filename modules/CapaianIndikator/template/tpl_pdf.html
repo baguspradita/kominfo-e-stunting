@@ -1,0 +1,73 @@
+<style type="text/css">
+    @media print {
+        @page {
+            size: landscape;
+            margin: 10px;
+        }
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th,
+    td {
+        border: 1px solid #CCC;
+        padding: 4px;
+        font-size: 11px;
+    }
+
+    th {
+        text-align: center;
+        font-weight: bold;
+        background-color: #eff1f3;
+    }
+
+    .title {
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+</style>
+
+<div>
+    <div class="header">
+        <h4 class="title">{{judul}}</h4>
+    </div>
+    <div class="box-body">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Kode Indikator</th>
+                    <th>Indikator</th>
+                    <th>Satuan</th>
+                    {{#years}}
+                    <th>{{tahun}}</th>
+                    {{/years}}
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#value}}
+                <tr>
+                    <td>{{nomor}}</td>
+                    <td>{{kode_indikator}}</td>
+                    <td>{{indikator}}</td>
+                    <td>{{satuan}}</td>
+                    {{#years}}
+                    <td>{{nilai}}</td>
+                    {{/years}}
+                    <td>{{keterangan}}</td>
+                </tr>
+                {{/value}}
+            </tbody>
+        </table>
+    </div>
+</div>

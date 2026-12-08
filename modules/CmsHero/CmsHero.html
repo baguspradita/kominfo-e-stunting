@@ -1,0 +1,237 @@
+<div class="{{module_id_class}} cms-hero-module">
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1"><span class="text-muted fw-light">Konten Publik /</span> Header &amp; Hero Banner</h4>
+                <p class="text-muted mb-0 small">Kelola identitas navbar atas dan slide dinamis untuk hero banner landing page.</p>
+            </div>
+        </div>
+
+        <div class="nav-align-top mb-4">
+            <ul class="nav nav-pills mb-3" role="tablist">
+                <li class="nav-item">
+                    <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#tab-hero-slides">
+                        <i class="bx bx-slider me-1"></i> Daftar Hero Banner / Slides
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#tab-hero-header">
+                        <i class="bx bx-navigation me-1"></i> Pengaturan Header &amp; Navbar
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content p-0 bg-transparent shadow-none border-0">
+                <!-- Tab Slides -->
+                <div class="tab-pane fade show active" id="tab-hero-slides" role="tabpanel">
+                    <div class="card shadow-sm border mb-4">
+                        <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                                    <i class="bx bx-images text-primary fs-4"></i>
+                                    <span>Daftar Slide Hero Banner</span>
+                                </h5>
+                                <small class="text-muted">Kelola slide banner dinamis yang akan tampil bergiliran di landing page.</small>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="btn-add-slide" data-bs-toggle="modal" data-bs-target="#modal-hero-slide">
+                                <i class="bx bx-plus me-1"></i> Tambah Hero Slide Baru
+                            </button>
+                        </div>
+                        <div class="card-body pt-4">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover" id="table-hero-slides" style="width: 100%;">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th width="50">No</th>
+                                            <th width="100">Gambar</th>
+                                            <th>Judul Banner</th>
+                                            <th>Badge</th>
+                                            <th width="120" class="text-center">Urutan</th>
+                                            <th width="80">Aktif</th>
+                                            <th width="120">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Data via AJAX -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Header & Navbar -->
+                <div class="tab-pane fade" id="tab-hero-header" role="tabpanel">
+                    <form id="form-hero-header">
+                        <div class="card shadow-sm border mb-4">
+                            <div class="card-header bg-white border-bottom py-3">
+                                <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                                    <i class="bx bx-navigation text-info fs-4"></i>
+                                    <span>Pengaturan Header &amp; Identitas Navbar</span>
+                                </h5>
+                                <small class="text-muted">Pengaturan nama brand dan teks tagline pada navigasi atas portal.</small>
+                            </div>
+                            <div class="card-body pt-4">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="cms-hero-box">
+                                            <label class="form-label fw-bold">Judul Brand Header</label>
+                                            <input type="text" name="konten_header_brand_title" id="header_brand_title" class="form-control" placeholder="PORTAL e-STUNTING">
+                                            <div class="form-text small">Nama aplikasi/portal yang tampil pada logo navbar.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="cms-hero-box">
+                                            <label class="form-label fw-bold">Tagline Brand Header</label>
+                                            <input type="text" name="konten_header_brand_tagline" id="header_brand_tagline" class="form-control" placeholder="PEMERINTAH KABUPATEN SLEMAN">
+                                            <div class="form-text small">Sub-teks kecil di bawah nama brand logo.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="cms-hero-box">
+                                            <label class="form-label fw-bold">Judul Halaman Browser (Meta Title)</label>
+                                            <input type="text" name="konten_meta_title" id="meta_title" class="form-control" placeholder="PORTAL e-STUNTING SLEMAN - Gerakan Penurunan Stunting Terintegrasi">
+                                            <div class="form-text small">Judul pada tab browser saat pengunjung membuka website.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="cms-hero-box">
+                                            <label class="form-label fw-bold">Status Tampilan Tombol CTA Navbar</label>
+                                            <select class="form-select" name="konten_header_cta_tampil" id="header_cta_tampil">
+                                                <option value="1">Tampilkan Tombol CTA Navbar (Show)</option>
+                                                <option value="0">Sembunyikan Tombol CTA Navbar (Hide)</option>
+                                            </select>
+                                            <div class="form-text small">Pilih apakah tombol CTA akses dashboard pada navbar atas kanan ditampilkan atau disembunyikan.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="cms-hero-box">
+                                            <label class="form-label fw-bold">Teks Tombol CTA Navbar</label>
+                                            <input type="text" name="konten_header_cta_text" id="header_cta_text" class="form-control" placeholder="Buka Dashboard Peta &amp; Data">
+                                            <div class="form-text small">Label tombol akses dashboard pada navigasi atas kanan.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="cms-hero-box">
+                                            <label class="form-label fw-bold">URL Tautan Tombol CTA Navbar</label>
+                                            <input type="text" name="konten_header_cta_url" id="header_cta_url" class="form-control" placeholder="./dashboard">
+                                            <div class="form-text small">Alamat link tujuan tombol CTA navbar.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="cms-hero-box">
+                                            <label class="form-label fw-bold">Teks Tombol Login Navbar</label>
+                                            <input type="text" name="konten_header_login_text" id="header_login_text" class="form-control" placeholder="Login">
+                                            <div class="form-text small">Label tombol login admin pada navbar.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="cms-hero-box">
+                                            <label class="form-label fw-bold">URL Tautan Tombol Login</label>
+                                            <input type="text" name="konten_header_login_url" id="header_login_url" class="form-control" placeholder="./login.php">
+                                            <div class="form-text small">Alamat halaman login portal.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-light text-end">
+                                <button type="submit" class="btn btn-primary btn-save-header">
+                                    <i class="bx bx-save me-1"></i> Simpan Pengaturan Header
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Form Slide -->
+<div class="modal fade" id="modal-hero-slide" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <form id="form-hero-slide">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="modal-hero-slide-title">Tambah Hero Slide Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="id" id="slide_id">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Judul Banner <span class="text-danger">*</span></label>
+                            <input type="text" name="judul" id="slide_judul" class="form-control" placeholder="Contoh: SATU DATA STUNTING SLEMAN" required>
+                            <div class="form-text small">Judul utama banner yang ditampilkan besar.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Subjudul Banner</label>
+                            <input type="text" name="subjudul" id="slide_subjudul" class="form-control" placeholder="Contoh: Portal Pemantauan &amp; Penurunan Stunting Terintegrasi">
+                            <div class="form-text small">Subjudul pelengkap di bawah judul utama banner.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Badge Text</label>
+                            <input type="text" name="badge_text" id="slide_badge_text" class="form-control" placeholder="Contoh: Inovasi Unggulan Daerah">
+                            <div class="form-text small">Teks label badge kecil di bagian atas judul (opsional).</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Badge Icon</label>
+                            <input type="text" name="badge_icon" id="slide_badge_icon" class="form-control" placeholder="Contoh: fas fa-award atau fas fa-bullhorn">
+                            <div class="form-text small">Kelas ikon FontAwesome untuk label badge (opsional).</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Deskripsi Banner</label>
+                            <textarea name="deskripsi" id="slide_deskripsi" class="form-control" rows="3" placeholder="Contoh: Tuliskan penjelasan ringkas mengenai program atau informasi slide banner ini..."></textarea>
+                            <div class="form-text small">Penjelasan ringkas mengenai informasi slide banner yang ditampilkan.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Tombol 1 (Teks)</label>
+                            <input type="text" name="btn_primary_text" id="slide_btn_primary_text" class="form-control" placeholder="Contoh: Buka Dashboard Interaktif">
+                            <div class="form-text small">Label teks tombol aksi utama.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Tombol 1 (URL)</label>
+                            <input type="text" name="btn_primary_url" id="slide_btn_primary_url" class="form-control" placeholder="Contoh: ./dashboard atau #inovasi-daerah">
+                            <div class="form-text small">Tautan tujuan tombol utama.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Tombol 2 (Teks)</label>
+                            <input type="text" name="btn_secondary_text" id="slide_btn_secondary_text" class="form-control" placeholder="Contoh: Pelajari Program">
+                            <div class="form-text small">Label teks tombol aksi kedua.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Tombol 2 (URL)</label>
+                            <input type="text" name="btn_secondary_url" id="slide_btn_secondary_url" class="form-control" placeholder="Contoh: #profil-regulasi atau https://...">
+                            <div class="form-text small">Tautan tujuan tombol kedua.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Urutan (Order)</label>
+                            <input type="number" name="urutan" id="slide_urutan" class="form-control" value="1" min="1" placeholder="1" required>
+                            <div class="form-text small">Urutan tampil slide banner (angka terkecil tampil duluan). Jika nomor sama dengan slide lain, sistem otomatis menggeser slide lainnya tanpa bentrok.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Status Aktif</label>
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" name="aktif" id="slide_aktif" value="1" checked>
+                                <label class="form-check-label" for="slide_aktif">Tampilkan banner ini</label>
+                            </div>
+                            <div class="form-text small">Aktifkan untuk menampilkan banner ini pada landing page.</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Gambar Latar</label>
+                            <input type="file" name="gambar" id="slide_gambar" class="form-control" accept="image/*">
+                            <div class="form-text small">Pilih file gambar banner (JPG, PNG, atau WebP).</div>
+                            <div class="mt-2" id="slide_gambar_preview_box" style="display:none;">
+                                <img id="slide_gambar_preview" src="" class="img-thumbnail" style="max-height: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary btn-save-slide">Simpan Banner</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

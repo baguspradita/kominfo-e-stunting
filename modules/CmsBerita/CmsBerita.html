@@ -1,0 +1,166 @@
+<div class="{{module_id_class}} cms-berita-module">
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1"><span class="text-muted fw-light">Konten Publik /</span> Berita Stunting</h4>
+                <p class="text-muted mb-0 small">Kelola publikasi berita, rilis pers daerah, dan artikel edukasi stunting untuk portal depan.</p>
+            </div>
+            <div>
+                <button type="button" class="btn btn-primary btn-add-berita">
+                    <i class="bx bx-plus me-1"></i> Tambah Berita
+                </button>
+            </div>
+        </div>
+
+        <!-- Card Pengaturan Header Seksi Berita -->
+        <div class="card shadow-sm border mb-4">
+            <div class="card-header bg-white border-bottom py-3">
+                <h5 class="card-title mb-0 d-flex align-items-center gap-2">
+                    <i class="bx bx-heading text-primary fs-4"></i>
+                    <span>Pengaturan Header Seksi Berita</span>
+                </h5>
+                <small class="text-muted">Atur judul heading seksi berita stunting di landing page.</small>
+            </div>
+            <div class="card-body pt-3">
+                <form id="form-header-berita">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Judul Seksi Berita</label>
+                            <input type="text" name="section_berita_title" id="section_berita_title" class="form-control" placeholder="BERITA TERBARU &amp; PUBLIKASI" required>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Subjudul Seksi Berita</label>
+                            <textarea name="section_berita_subtitle" id="section_berita_subtitle" class="form-control" rows="2" placeholder="Dokumentasi kegiatan resmi, liputan media, dan publikasi akuntabilitas kinerja penanggulangan stunting Pemerintah Kabupaten Sleman."></textarea>
+                            <div class="form-text small">Teks deskripsi pengantar di bawah judul seksi berita.</div>
+                        </div>
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-primary btn-save-header-berita">
+                                <i class="bx bx-save me-1"></i> Simpan Pengaturan Header
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0 d-flex align-items-center gap-2">
+                    <i class="bx bx-news text-primary fs-4"></i>
+                    <span>Daftar Berita &amp; Rilis Stunting</span>
+                </h5>
+                <span class="badge bg-label-primary rounded-pill cms-total-badge">Memuat...</span>
+            </div>
+            <div class="card-body pt-3">
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle" id="table-berita" width="100%">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="80" class="text-center">Gambar</th>
+                                <th>Judul &amp; Tautan</th>
+                                <th width="110" class="text-center">Tanggal</th>
+                                <th width="140">Sumber</th>
+                                <th width="70" class="text-center">Urutan</th>
+                                <th width="90" class="text-center">Status</th>
+                                <th width="100" class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form Berita -->
+    <div class="modal fade" id="modal-berita" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <form id="form-berita">
+                    <div class="modal-header border-bottom">
+                        <div>
+                            <h5 class="modal-title mb-1" id="modal-berita-title">Form Berita Stunting</h5>
+                            <small class="text-muted">Isi data artikel dan unggah gambar sampul untuk kartu berita landing page.</small>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body py-3">
+                        <input type="hidden" name="id" id="berita_id">
+                        <input type="hidden" name="gambar_lama" id="berita_gambar_lama">
+
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold">Judul Berita <span class="text-danger">*</span></label>
+                                <input type="text" name="judul" id="berita_judul" class="form-control" placeholder="Masukkan judul artikel / rilis berita" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Tanggal Rilis <span class="text-danger">*</span></label>
+                                <input type="date" name="tanggal" id="berita_tanggal" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Sumber / Media</label>
+                                <input type="text" name="sumber" id="berita_sumber" class="form-control" placeholder="Contoh: Pemkab Sleman / Dinas P3AP2KB">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Badge Label</label>
+                                <input type="text" name="badge_label" id="berita_badge_label" class="form-control" placeholder="Contoh: Pemkab Sleman / Liputan Daerah">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Badge Icon (FontAwesome)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bx bx-badge-check"></i></span>
+                                    <input type="text" name="badge_icon" id="berita_badge_icon" class="form-control" value="far fa-calendar-alt" placeholder="far fa-calendar-alt">
+                                </div>
+                                <div class="form-text">Ikon kecil pada kartu berita (misal: <code>far fa-calendar-alt</code> atau <code>fas fa-newspaper</code>).</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Urutan Tampil</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bx bx-sort"></i></span>
+                                    <input type="number" name="urutan" id="berita_urutan" class="form-control" value="0">
+                                </div>
+                                <div class="form-text">Angka lebih kecil tampil lebih dulu (0, 1, 2, ...).</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">URL Tautan Asli (Eksternal)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bx bx-link"></i></span>
+                                    <input type="text" name="url_link" id="berita_url_link" class="form-control" placeholder="https://slemankab.go.id/...">
+                                </div>
+                                <div class="form-text">Link tujuan saat pengunjung mengklik kartu berita.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Gambar Sampul / Thumbnail</label>
+                                <input type="file" name="gambar_file" id="berita_gambar_file" class="form-control" accept="image/*">
+                                <div class="form-text">Format didukung: JPG, PNG, WEBP. Ukuran rekomendasi rasio 16:9.</div>
+                                <div class="mt-2" id="berita_gambar_box" style="display: none;">
+                                    <label class="d-block small text-muted mb-1">Preview Gambar:</label>
+                                    <img id="berita_gambar_preview" src="" class="img-thumbnail rounded" style="max-height: 140px;">
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input" type="checkbox" name="aktif" id="berita_aktif" value="1" checked>
+                                    <label class="form-check-label fw-semibold" for="berita_aktif">Aktif (Tampilkan di Beranda Publik)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light py-2">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                            <i class="bx bx-x me-1"></i> Batal
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-save-berita">
+                            <i class="bx bx-save me-1"></i> Simpan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

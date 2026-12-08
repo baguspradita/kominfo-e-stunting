@@ -1,0 +1,156 @@
+<div class="{{module_id_class}} cms-dokumen-module">
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1"><span class="text-muted fw-light">Konten Publik /</span> Dokumen TPPS</h4>
+                <p class="text-muted mb-0 small">Kelola dokumen kinerja TPPS, buku panduan, dan regulasi unduhan publik di halaman landing page.</p>
+            </div>
+            <div>
+                <button type="button" class="btn btn-primary btn-add-dokumen">
+                    <i class="bx bx-plus me-1"></i> Tambah Dokumen
+                </button>
+            </div>
+        </div>
+
+        <!-- Card Pengaturan Header Box TPPS -->
+        <div class="card shadow-sm border mb-4">
+            <div class="card-header bg-white border-bottom py-3">
+                <h5 class="card-title mb-0 d-flex align-items-center gap-2">
+                    <i class="bx bx-heading text-primary fs-4"></i>
+                    <span>Pengaturan Header Box TPPS</span>
+                </h5>
+                <small class="text-muted">Kelola badge SK bupati, judul publikasi, dan narasi pengantar box TPPS di landing page.</small>
+            </div>
+            <div class="card-body pt-3">
+                <form id="form-header-tpps">
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold">Badge SK TPPS</label>
+                            <input type="text" name="tpps_sk_badge" id="tpps_sk_badge" class="form-control" placeholder="Keputusan Bupati Sleman No. 49.7/Kep.KDH/A/2023" required>
+                        </div>
+                        <div class="col-md-7">
+                            <label class="form-label fw-bold">Judul Publikasi TPPS</label>
+                            <input type="text" name="tpps_judul" id="tpps_judul" class="form-control" placeholder="Dokumen Publikasi &amp; Laporan TPPS Kabupaten Sleman" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Deskripsi / Pengantar TPPS</label>
+                            <textarea name="tpps_deskripsi" id="tpps_deskripsi" class="form-control" rows="2" placeholder="Tim Percepatan Penurunan Stunting (TPPS) Kabupaten Sleman menyajikan transparansi capaian 8 Aksi Konvergensi, laporan semesteran, dan publikasi data resmi." required></textarea>
+                        </div>
+                    </div>
+                    <div class="text-end mt-3">
+                        <button type="submit" class="btn btn-primary btn-save-header-tpps">
+                            <i class="bx bx-save me-1"></i> Simpan Header TPPS
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0 d-flex align-items-center gap-2">
+                    <i class="bx bx-file text-primary fs-4"></i>
+                    <span>Daftar Dokumen Publikasi TPPS</span>
+                </h5>
+                <span class="badge bg-label-primary rounded-pill cms-total-badge">Memuat...</span>
+            </div>
+            <div class="card-body pt-3">
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle" id="table-dokumen" width="100%">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Judul Dokumen &amp; Deskripsi</th>
+                                <th width="180">OPD Penerbit</th>
+                                <th width="90" class="text-center">Tahun</th>
+                                <th width="110" class="text-center">Berkas</th>
+                                <th width="70" class="text-center">Urutan</th>
+                                <th width="90" class="text-center">Status</th>
+                                <th width="100" class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form Dokumen -->
+    <div class="modal fade" id="modal-dokumen" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <form id="form-dokumen">
+                    <div class="modal-header border-bottom">
+                        <div>
+                            <h5 class="modal-title mb-1" id="modal-dokumen-title">Form Dokumen TPPS</h5>
+                            <small class="text-muted">Isi identitas laporan dan unggah berkas PDF untuk diunduh pengunjung portal.</small>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body py-3">
+                        <input type="hidden" name="id" id="dokumen_id">
+                        <input type="hidden" name="file_lama" id="dokumen_file_lama">
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Judul Dokumen <span class="text-danger">*</span></label>
+                                <input type="text" name="judul" id="dokumen_judul" class="form-control" placeholder="Contoh: Laporan Evaluasi Tahunan TPPS Kabupaten Sleman" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Deskripsi Singkat</label>
+                                <textarea name="deskripsi" id="dokumen_deskripsi" class="form-control" rows="2" placeholder="Penjelasan ringkas tentang isi berkas dokumen..."></textarea>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">OPD / Lembaga Penerbit</label>
+                                <input type="text" name="opd" id="dokumen_opd" class="form-control" placeholder="Contoh: Sekretariat TPPS / Bappeda">
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">Tahun Terbit</label>
+                                <input type="number" name="tahun" id="dokumen_tahun" class="form-control" value="2026">
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">Urutan Tampil</label>
+                                <input type="number" name="urutan" id="dokumen_urutan" class="form-control" value="0">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Upload Berkas PDF / Dokumen</label>
+                                <input type="file" name="file_upload" id="dokumen_file_upload" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx">
+                                <div class="form-text">Maksimal ukuran sesuai pengaturan sistem. Direkomendasikan format PDF.</div>
+                                <div id="dokumen_file_preview" class="mt-2 small text-muted"></div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">URL Tautan Eksternal (Opsional)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bx bx-link-external"></i></span>
+                                    <input type="text" name="url_eksternal" id="dokumen_url_eksternal" class="form-control" placeholder="https://drive.google.com/... atau https://slemankab.go.id/...">
+                                </div>
+                                <div class="form-text">Gunakan jika berkas di-host pada cloud drive luar atau tautan Google Drive.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input" type="checkbox" name="aktif" id="dokumen_aktif" value="1" checked>
+                                    <label class="form-check-label fw-semibold" for="dokumen_aktif">Aktif (Tampilkan &amp; Izinkan Unduh Publik)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light py-2">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                            <i class="bx bx-x me-1"></i> Batal
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-save-dokumen">
+                            <i class="bx bx-save me-1"></i> Simpan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

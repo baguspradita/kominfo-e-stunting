@@ -1,0 +1,31 @@
+<div class="{{module_id_class}}">
+    <div class="card">
+        <div class="card-header border-bottom">
+            <h5 class="mb-0"><i class="bx bx-file me-1"></i> Ekspor Data Matriks ke Excel (Multi-Sheet)</h5>
+        </div>
+        <div class="card-body">
+            <form id="formExportExcel" class="row gy-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="idDinas">Nama Dinas / Instansi</label>
+                    <select id="idDinas" name="dinas" class="form-select" style="width: 100%" required>
+                        <option value="">-- Pilih Dinas / Instansi --</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="idTahun">Tahun Data</label>
+                    <select id="idTahun" name="tahun" class="form-select" style="width: 100%" required>
+                        <option value="">-- Pilih Tahun --</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <button type="button" id="btnProsesExport" class="btn btn-success">
+                        <i class="bx bxs-file-export me-1"></i> Ekspor ke Excel
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div class="overlay">
+            <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+</div>

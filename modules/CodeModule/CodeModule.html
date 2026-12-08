@@ -1,0 +1,57 @@
+<div class="{{module_id_class}} code-module">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                        <h5 class="mb-0">Code Module</h5>
+                        <small class="text-muted">Kelola daftar module aplikasi dan status tampil di menu.</small>
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 code-module-toolbar">
+                        <button type="button" class="btn btn-sm btn-primary btn-add-module">
+                            <i class="bx bx-plus me-1"></i>
+                            <span>Tambah Module</span>
+                        </button>
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text"><i class="bx bx-search"></i></span>
+                            <input type="text" name="table_search" class="form-control search-module" placeholder="Filter module">
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-modules code-module-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                        <h5 class="mb-0">Aksi Module</h5>
+                        <small class="text-muted">Klik salah satu module untuk menampilkan dan mengelola daftar action.</small>
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 code-module-toolbar">
+                        <button type="button" class="btn btn-sm btn-label-primary btn-add-action">
+                            <i class="bx bx-plus me-1"></i>
+                            <span>Tambah Aksi</span>
+                        </button>
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text"><i class="bx bx-search"></i></span>
+                            <input type="text" name="table_search" class="form-control search-action" placeholder="Filter aksi">
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-actions code-module-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+<div class="{{module_id_class}} dashboard-default">
+    <div class="dashboard-hero">
+        <div>
+            <div class="dashboard-kicker">E-STUNTING</div>
+            <h2>Dashboard</h2>
+            <p>e-stunting &mdash; Sistem Informasi Stunting. Ringkasan matriks data stunting dan aktivitas.</p>
+        </div>
+        <div class="dashboard-pdf-area" id="pdf-area"></div>
+    </div>
+
+    <!-- Row 1: 4 cards utama -->
+    <div class="dashboard-summary">
+        <div class="dashboard-stat stat-blue">
+            <div class="stat-icon"><i class="bx bx-data"></i></div>
+            <div class="stat-content"><span>Total Data Pilah</span><strong class="stat-data-pilah">0</strong></div>
+        </div>
+        <div class="dashboard-stat stat-green">
+            <div class="stat-icon"><i class="bx bx-building"></i></div>
+            <div class="stat-content"><span>Total Instansi</span><strong class="stat-instansi">0</strong></div>
+        </div>
+        <div class="dashboard-stat stat-emerald">
+            <div class="stat-icon"><i class="bx bx-lock-alt"></i></div>
+            <div class="stat-content"><span>Terverifikasi <span class="stat-verified-tahun"></span></span><strong class="stat-verified">0</strong></div>
+        </div>
+        <div class="dashboard-stat stat-amber">
+            <div class="stat-icon"><i class="bx bx-calendar"></i></div>
+            <div class="stat-content"><span>Tahun Aktif</span><strong class="stat-tahun">0</strong></div>
+        </div>
+    </div>
+
+    <!-- Row 3: Rekap + Aktivitas -->
+    <div class="dashboard-grid">
+        <section class="dashboard-panel panel-rekap">
+            <div class="panel-title rekap-title">
+                <h3>Rekap Verifikasi per Instansi</h3>
+                <div class="rekap-tahun-filter d-flex align-items-center gap-2 ms-auto">
+                    <label for="rekapTahun" class="mb-0">Tahun</label>
+                    <select id="rekapTahun" class="form-select form-select-sm"></select>
+                </div>
+            </div>
+            <div class="p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle w-100" id="table-rekap-instansi">
+                        <thead>
+                            <tr>
+                                <th style="width:45px" class="text-center">No</th>
+                                <th>Instansi</th>
+                                <th style="width:75px" class="text-center">Total</th>
+                                <th style="width:95px" class="text-center">Terverifikasi</th>
+                                <th style="width:95px" class="text-center">Belum Verif</th>
+                                <th style="width:140px" class="text-center">Progress</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-panel panel-activity">
+            <div class="panel-title"><h3>Aktivitas Terakhir</h3></div>
+            <ul class="recent-logs"></ul>
+        </section>
+    </div>
+</div>

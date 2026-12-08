@@ -1,0 +1,31 @@
+/* CmsDokumen styles */
+.cms-dokumen-module .table th {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #566a7f;
+    background-color: #fbfcfe;
+}
+
+.cms-dokumen-module .btn-xs {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.78rem;
+}
+
+.badge.bg-label-primary {
+    background-color: #e7e7ff !important;
+    color: #696cff !important;
+}
+
+.badge.bg-label-success {
+    background-color: #e8fadf !important;
+    color: #71dd37 !important;
+}
+
+.badge.bg-label-danger {
+    background-color: #ffe0db !important;
+    color: #ff3e1d !important;
+}

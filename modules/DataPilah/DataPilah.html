@@ -1,0 +1,559 @@
+<style>
+    .generated-crud .card-header {
+        gap: 1rem;
+    }
+
+    .generated-crud .table th {
+        color: #566a7f;
+        background: #f5f5f9;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .generated-crud .table td {
+        vertical-align: middle;
+    }
+
+    .generated-crud .dt-toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        margin-top: 0.5rem;
+    }
+
+    .generated-crud .dt-toolbar-actions .btn {
+        margin: 0 !important;
+        min-height: 32px;
+        padding: 0.375rem 0.75rem;
+        font-size: 0.8125rem;
+        line-height: 1.2;
+    }
+
+    .generated-crud .dataTables_length label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0;
+    }
+
+    .generated-crud .dataTables_length select {
+        width: auto;
+        min-width: 82px;
+        display: inline-block;
+        color: #566a7f;
+        background-color: #fff;
+    }
+
+    .generated-crud .dt-export-menu .dropdown-toggle {
+        min-height: 32px;
+    }
+
+    .generated-crud .dt-export-menu .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.875rem;
+    }
+
+    .generated-crud .btn-xs {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+
+    .generated-crud .btn-xs i {
+        font-size: 1rem;
+    }
+
+    .generated-crud .modal-body .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .dp-section {
+        display: none;
+    }
+
+    .dp-section.active {
+        display: block;
+    }
+
+    #matriksTable td.cell-nama {
+        width: 300px;
+    }
+
+    #matriksTable td.cell-no {
+        text-align: center;
+        width: 40px;
+    }
+
+    #matriksTable .matriks-scroll {
+        overflow-x: auto;
+    }
+
+    #matriksTable th,
+    #matriksTable td {
+        white-space: nowrap;
+    }
+
+    .dp-panel-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+</style>
+
+<div class="{{module_id_class}} generated-crud">
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: DAFTAR DATA PILAH                                 -->
+    <!-- ============================================================ -->
+    <div id="sectionDaftar" class="dp-section active">
+        <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <div>
+                    <h5 class="mb-0">Data Pilah</h5>
+                    <small class="text-muted">Kelola data pilah beserta baris, kolom, dan pratinjau matriks.</small>
+                </div>
+            </div>
+            <div class="card-body">
+                <div>
+                    <table id="datatable_fixed_column" class="table table-hover table-striped" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th data-class="expand">No</th>
+                                <th data-class="expand" style="width:200px">Aksi</th>
+                                <th data-class="expand">Judul Data Pilah</th>
+                                <th data-class="expand">Sumber Data</th>
+                                <th data-class="expand">Kode</th>
+                                <th data-class="expand">Instansi</th>
+                                <th data-class="expand">Aktif</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bodiku"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="overlay">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: DETAIL MATRIKS                                    -->
+    <!-- ============================================================ -->
+    <div id="sectionDetail" class="dp-section">
+        <div class="mb-3">
+            <button type="button" class="btn btn-label-secondary btKembali">
+                <i class="bx bx-arrow-back me-1"></i> Kembali ke Daftar
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <div>
+                    <h5 class="mb-0" id="detailJudul">Memuat Data...</h5>
+                    <small class="text-muted" id="detailKode">Kode: —</small>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Panel Baris -->
+                    <div class="col-md-6" id="panelBaris">
+                        <div class="dp-panel-title mb-2">
+                            <h6 class="mb-0"><i class="bx bx-list-ul me-1"></i> DAFTAR BARIS</h6>
+                            <div class="d-flex gap-1">
+                                <button type="button" class="btn btn-xs btn-warning btTambahKecamatan" disabled
+                                    title="Isi 17 kecamatan otomatis">
+                                    <i class="bx bx-globe"></i>
+                                </button>
+                                <button type="button" class="btn btn-xs btn-success btTambahBaris" title="Tambah Baris">
+                                    <i class="bx bx-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+                            <table class="table table-sm table-striped table-bordered table-hover" id="tabelBaris">
+                                <thead>
+                                    <tr>
+                                        <th width="40">#</th>
+                                        <th width="80">Kode</th>
+                                        <th class="col-kapanewon">Kapanewon</th>
+                                        <th class="col-namabaris">Nama Baris / Wilayah</th>
+                                        <th width="50">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Panel Kolom -->
+                    <div class="col-md-6" id="panelKolom">
+                        <div class="dp-panel-title mb-2">
+                            <h6 class="mb-0"><i class="bx bx-columns me-1"></i> DAFTAR KOLOM</h6>
+                            <button type="button" class="btn btn-xs btn-primary btTambahKolom" title="Tambah Kolom">
+                                <i class="bx bx-plus"></i>
+                            </button>
+                        </div>
+                        <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+                            <table class="table table-sm table-striped table-bordered table-hover" id="tabelKolom">
+                                <thead>
+                                    <tr>
+                                        <th width="40">#</th>
+                                        <th width="80">Kode</th>
+                                        <th>Nama Kolom</th>
+                                        <th>Header</th>
+                                        <th>Tipe</th>
+                                        <th width="50">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Matriks -->
+                <div class="mt-4">
+                    <div class="dp-panel-title mb-2">
+                        <h6 class="mb-0"><i class="bx bx-table me-1"></i> PREVIEW MATRIKS</h6>
+                        <div class="d-flex align-items-center gap-2">
+                            <select id="cbTahunMatriks" class="form-select form-select-sm" style="width:auto;">
+                                <option value="">- Tahun -</option>
+                            </select>
+                            <button type="button" class="btn btn-xs btn-warning btRefreshMatriks"
+                                title="Refresh Matriks">
+                                <i class="bx bx-refresh"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive" id="matriksContainer">
+                        <div class="text-center" id="matriksEmpty" style="padding: 40px 0;">
+                            <i class="bx bx-table"
+                                style="font-size: 40px; color: #d9dee3; margin-bottom: 15px; display: block;"></i>
+                            <p class="text-muted">Data matriks belum tersedia. Silakan tambahkan baris dan kolom
+                                terlebih dahulu.</p>
+                        </div>
+                        <table id="matriksTable" class="table table-bordered table-striped table-hover"
+                            style="display:none;"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: TAMBAH/EDIT DATA PILAH (header)                       -->
+    <!-- ============================================================ -->
+    <div id="myModal" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Data Pilah</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form_input">
+                    <div class="modal-body">
+                        <input type="hidden" name="id_data_pilah">
+                        <div class="form-group">
+                            <label class="form-label"><strong>Judul Data Pilah</strong></label>
+                            <div>
+                                <input type="text" class="form-control" name="judul_data_pilah">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Sumber Data</strong></label>
+                            <div>
+                                <input type="text" class="form-control" name="sumber_data" placeholder="Contoh: Dinas Kesehatan Sleman / e-PPGBM / BPS">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Kode Data Pilah</strong></label>
+                            <div>
+                                <input type="text" class="form-control" name="kode_data_pilah" id="kode_pilah">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Aktif</strong></label>
+                            <div>
+                                <select class="form-control" name="aktif" id="aktif">
+                                    <option value="1">Ya</option>
+                                    <option value="0">Tidak</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label"><strong>Instansi</strong></label>
+                            <div>
+                                <select class="form-control" name="instansi" id="cbInstansiDataPilah" size="1">
+                                    <option value="">-- Pilih Instansi --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="display:none">
+                            <label class="form-label"><strong>Kode Instansi</strong></label>
+                            <div>
+                                <input type="text" class="form-control" name="kode_instansi" id="kode_instansi_input"
+                                    readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Header Baris</strong></label>
+                            <div>
+                                <input type="text" class="form-control" name="header_baris" value="Kecamatan/Wilayah">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btSimpan btn btn-primary">Simpan</button>
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: TAMBAH BARIS                                          -->
+    <!-- ============================================================ -->
+    <div id="modalBaris" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Baris Matriks</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form_baris">
+                    <div class="modal-body">
+                        <input type="hidden" name="kode_data_pilah" class="input-kode-dp">
+                        <div class="form-group">
+                            <label class="form-label"><strong>Kapanewon (Opsional)</strong></label>
+                            <select class="form-select" name="kapanewon_id" id="cbKapanewonBaris">
+                                <option value="">-- Pilih Kapanewon --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Kode Baris</strong></label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="kode_baris" id="kode_baris_input"
+                                    placeholder="Contoh: 01.18">
+                                <button type="button" class="btn btn-outline-secondary btAutoCode"
+                                    title="Auto Generate Kode">
+                                    <i class="bx bx-magic"></i> Auto
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Nama Baris</strong></label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="nama_baris" id="nama_baris_input"
+                                    placeholder="Contoh: Nama Kecamatan">
+                                <button type="button" class="btn btn-outline-secondary btRefBaris"
+                                    title="Ambil dari Referensi">
+                                    <i class="bx bx-search"></i> Ref
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Aktif</strong></label>
+                            <div>
+                                <select class="form-control" name="aktif">
+                                    <option value="1">Ya</option>
+                                    <option value="0">Tidak</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btSimpanBaris btn btn-success">Simpan Baris</button>
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: TAMBAH KOLOM                                          -->
+    <!-- ============================================================ -->
+    <div id="modalKolom" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Kolom Matriks</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form_kolom">
+                    <div class="modal-body">
+                        <input type="hidden" name="kode_data_pilah" class="input-kode-dp">
+                        <div class="form-group">
+                            <label class="form-label"><strong>Kode Kolom</strong></label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="kode_kolom" id="kode_kolom_input"
+                                    placeholder="Contoh: K01">
+                                <button type="button" class="btn btn-outline-secondary btAutoCodeKolom"
+                                    title="Auto Generate Kode">
+                                    <i class="bx bx-magic"></i> Auto
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Header Kolom</strong></label>
+                            <div>
+                                <input type="hidden" name="header_kolom">
+                                <div class="input-group">
+                                    <select class="form-select" id="header_kolom_select">
+                                        <option value="">— Pilih Header —</option>
+                                    </select>
+                                    <button type="button" class="btn btn-outline-secondary" id="btHeaderManual"
+                                        title="Tambah header baru">
+                                        <i class="bx bx-plus"></i>
+                                    </button>
+                                </div>
+                                <div class="input-group mt-2" id="header-manual-group" style="display: none;">
+                                    <span class="input-group-text"><i class="bx bx-edit"></i></span>
+                                    <input type="text" class="form-control" id="header_kolom_manual"
+                                        placeholder="Ketik header baru...">
+                                    <button type="button" class="btn btn-outline-secondary" id="btHeaderManualClose"
+                                        title="Tutup">
+                                        <i class="bx bx-x"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Nama Kolom</strong></label>
+                            <div>
+                                <input type="text" class="form-control" name="nama_kolom"
+                                    placeholder="Contoh: Laki-laki (L) atau Perempuan (P)">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Tipe Kolom</strong></label>
+                            <select class="form-select" id="tipe_kolom_select">
+                                <option value="">— Pilih Tipe —</option>
+                                <option value="biasa">Biasa (Input Manual)</option>
+                                <option value="jumlah">Jumlah (Auto-Sum Header Sama)</option>
+                                <option value="formula">Formula Custom (+)</option>
+                                <option value="persentase">Persentase (%)</option>
+                            </select>
+                            <input type="hidden" name="tipe_kolom" id="tipe_kolom_hidden">
+                            <div class="mt-1" id="tipe_formula_group" style="display: none;">
+                                <div class="mb-1"><small class="text-muted"><strong>Pilih kolom yang akan dijumlahkan
+                                            (+):</strong></small></div>
+                                <div id="formula-checkboxes" class="p-2 bg-light rounded border">
+                                    <small class="text-muted">Pilih header terlebih dahulu di atas</small>
+                                </div>
+                            </div>
+                            <div class="mt-1" id="tipe_persentase_group" style="display: none;">
+                                <div class="p-2 bg-light rounded border">
+                                    <div class="mb-2">
+                                        <label class="form-label"><strong>Pembilang (Numerator)</strong></label>
+                                        <select class="form-select" id="pembilang_select">
+                                            <option value="">— Pilih kolom pembilang —</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label"><strong>Penyebut (Denominator)</strong></label>
+                                        <select class="form-select" id="penyebut_select">
+                                            <option value="">— Pilih kolom penyebut —</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Aktif</strong></label>
+                            <div>
+                                <select class="form-control" name="aktif">
+                                    <option value="1">Ya</option>
+                                    <option value="0">Tidak</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btSimpanKolom btn btn-primary">Simpan Kolom</button>
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: REFERENSI BARIS (Kecamatan)                           -->
+    <!-- ============================================================ -->
+    <div id="modalRefBaris" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bx bx-search me-1"></i> Pilih Referensi Baris</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <input type="text" id="searchRefBaris" class="form-control"
+                            placeholder="Cari kecamatan/kapanewon...">
+                    </div>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        <table class="table table-hover table-bordered" id="tableRefBaris" style="margin-bottom:0;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50px;">No</th>
+                                    <th>Nama Kecamatan/Kapanewon</th>
+                                    <th style="width: 80px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: PILIH SUMBER KECAMATAN (BPS / KEMENDAGRI)             -->
+    <!-- ============================================================ -->
+    <div id="modalSumberKecamatan" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm" style="margin-top: 10%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bx bx-globe me-1"></i> Pilih Sumber Kecamatan/Kapanewon</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="text-muted mb-3" style="font-size: 13px;">Pilih standar format pengurutan wilayah 17
+                        Kecamatan Sleman:</p>
+                    <div class="d-grid gap-2">
+                        <button type="button"
+                            class="btn btn-primary btPilihBps text-start d-flex justify-content-between align-items-center">
+                            <span><i class="bx bx-globe me-1"></i> Isi 17 Kecamatan Sleman (BPS)</span>
+                            <i class="bx bx-chevron-right"></i>
+                        </button>
+                        <button type="button"
+                            class="btn btn-info btPilihKalurahanBps text-start d-flex justify-content-between align-items-center">
+                            <span><i class="bx bx-buildings me-1"></i> Isi 86 Kalurahan Sleman (BPS)</span>
+                            <i class="bx bx-chevron-right"></i>
+                        </button>
+                        <!-- <button type="button" class="btn btn-warning btPilihKemendagri text-start d-flex justify-content-between align-items-center">
+                            <span><i class="bx bx-buildings me-1"></i> Standar KEMENDAGRI (Gamping, Godean...)</span>
+                            <i class="bx bx-chevron-right"></i>
+                        </button> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

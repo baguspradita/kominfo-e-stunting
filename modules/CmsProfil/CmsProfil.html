@@ -1,0 +1,216 @@
+<div class="{{module_id_class}} cms-profil-module">
+    <style>
+        .cms-profil-module .ck-editor__editable {
+            min-height: 125px;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 0.925rem;
+            line-height: 1.6;
+        }
+        .cms-profil-module .ck-toolbar {
+            border-top-left-radius: 0.375rem !important;
+            border-top-right-radius: 0.375rem !important;
+            background: #f8f9fa !important;
+        }
+        .cms-profil-module .ck.ck-editor__main > .ck-editor__editable {
+            border-bottom-left-radius: 0.375rem !important;
+            border-bottom-right-radius: 0.375rem !important;
+        }
+        .cms-profil-module .ck-focused {
+            border-color: #696cff !important;
+            box-shadow: 0 0 0.25rem 0.05rem rgba(105, 108, 255, 0.25) !important;
+        }
+    </style>
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <!-- Header Banner Standar -->
+        <div class="card bg-label-primary border-0 shadow-none mb-4">
+            <div class="card-body py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="avatar avatar-md bg-primary text-white rounded d-flex align-items-center justify-content-center">
+                        <i class="bx bx-book-heart fs-3"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="badge bg-primary text-white px-2 py-0.5 rounded-pill" style="font-size: 0.72rem;">Section 2 dari 7</span>
+                            <h5 class="fw-bold text-primary mb-0">Profil Stunting &amp; 1.000 HPK</h5>
+                        </div>
+                        <p class="text-muted mb-0 small">Kelola narasi landasan hukum Perpres No. 72/2021 serta 3 fase 1.000 Hari Pertama Kehidupan (1.000 HPK).</p>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="./#profil-regulasi" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                        <i class="bx bx-globe me-1"></i> Lihat di Website
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <form id="form-profil">
+            <!-- Card 1: Heading & Definisi Perpres 72 -->
+            <div class="card shadow-sm border mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bx bx-bookmark-alt text-primary fs-4"></i>
+                        <span>Heading Section &amp; Definisi Perpres No. 72 Tahun 2021</span>
+                    </h5>
+                    <small class="text-muted">Landasan konseptual nasional acuan definisi stunting resmi.</small>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Judul Section Profil</label>
+                            <input type="text" class="form-control" name="konten_section_profil_title" id="p_section_profil_title">
+                            <div class="form-text">Contoh: PROFIL STUNTING &amp; DASAR HUKUM</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Badge Landasan Hukum</label>
+                            <input type="text" class="form-control" name="konten_definisi_stunting_badge" id="p_definisi_stunting_badge">
+                            <div class="form-text">Contoh: Landasan Konseptual Nasional</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Subjudul Section Profil</label>
+                            <textarea class="form-control" rows="2" name="konten_section_profil_subtitle" id="p_section_profil_subtitle" placeholder="Pemahaman mendasar stunting berdasarkan regulasi nasional serta komitmen payung hukum Pemerintah Kabupaten Sleman."></textarea>
+                            <div class="form-text">Deskripsi pembuka seksi profil stunting di bawah judul utama.</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Judul Kartu Definisi</label>
+                            <input type="text" class="form-control" name="konten_definisi_stunting_title" id="p_definisi_stunting_title">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold d-flex align-items-center justify-content-between">
+                                <span>Kutipan Pasal Perpres 72/2021 <span class="badge bg-label-primary ms-1"><i class="bx bx-edit"></i> Rich Text</span></span>
+                                <small class="text-muted fw-normal">Dukung teks tebal, miring, garis bawah, list &amp; link</small>
+                            </label>
+                            <textarea class="form-control form-control-ckeditor-compact" rows="3" name="konten_definisi_stunting_quote" id="p_definisi_stunting_quote" placeholder="Kutipan bunyi teks definisi resmi stunting..."></textarea>
+                            <div class="form-text">Kutipan bunyi teks definisi resmi stunting. Gunakan toolbar editor untuk format penekanan.</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold d-flex align-items-center justify-content-between">
+                                <span>Catatan Penjelasan Tambahan <span class="badge bg-label-primary ms-1"><i class="bx bx-edit"></i> Rich Text</span></span>
+                                <small class="text-muted fw-normal">Dukung teks tebal, miring, garis bawah, list &amp; link</small>
+                            </label>
+                            <textarea class="form-control form-control-ckeditor-compact" rows="3" name="konten_definisi_stunting_penjelasan" id="p_definisi_stunting_penjelasan" placeholder="Penjelasan ringkas dampak stunting pada perkembangan otak &amp; imunitas..."></textarea>
+                            <div class="form-text">Penjelasan ringkas dampak stunting pada perkembangan otak &amp; imunitas.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: 3 Fase 1.000 HPK -->
+            <div class="card shadow-sm border mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bx bx-time-five text-danger fs-4"></i>
+                        <span>Periode Kritis: 1.000 Hari Pertama Kehidupan (1.000 HPK)</span>
+                    </h5>
+                    <small class="text-muted">Edukasi 3 tahapan periode emas tumbuh kembang anak.</small>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Badge Header HPK</label>
+                            <input type="text" class="form-control" name="konten_hpk_badge_header" id="p_hpk_badge_header">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Judul Utama HPK</label>
+                            <input type="text" class="form-control" name="konten_hpk_section_title" id="p_hpk_section_title">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Sub-Judul &amp; Penjelasan HPK</label>
+                            <textarea class="form-control" rows="2" name="konten_hpk_section_subtitle" id="p_hpk_section_subtitle" placeholder="Penjelasan pengantar periode penting 1.000 HPK... Gunakan format **teks tebal** untuk kata kunci penekanan."></textarea>
+                            <div class="form-text">Gunakan format **teks tebal** untuk menekankan kata kunci.</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- Fase 1 -->
+                        <div class="col-lg-4">
+                            <div class="p-3 border rounded bg-light h-100">
+                                <div class="fw-bold text-primary mb-2"><i class="bx bx-female me-1"></i> Fase 1: Masa Kehamilan</div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Nama Fase</label>
+                                    <input type="text" class="form-control form-control-sm" name="konten_hpk_fase1_title" id="p_hpk_fase1_title">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Tag Durasi Hari</label>
+                                    <input type="text" class="form-control form-control-sm" name="konten_hpk_fase1_tag" id="p_hpk_fase1_tag">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Rentang Usia</label>
+                                    <input type="text" class="form-control form-control-sm" name="konten_hpk_fase1_desc" id="p_hpk_fase1_desc">
+                                </div>
+                                <div>
+                                    <label class="form-label small fw-semibold">Poin Intervensi <span class="badge bg-label-info ms-1"><i class="bx bx-list-ul"></i> 1 baris per butir</span></label>
+                                    <textarea class="form-control form-control-sm" rows="5" name="konten_hpk_fase1_points" id="p_hpk_fase1_points" placeholder="Tuliskan 1 baris per butir (tekan Enter):&#10;Pemeriksaan ANC terpadu minimal 6 kali dengan dokter/bidan&#10;Konsumsi minimal 90 butir Tablet Tambah Darah (TTD)&#10;Pemenuhan asupan protein hewani, asam folat dan kalori"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fase 2 -->
+                        <div class="col-lg-4">
+                            <div class="p-3 border rounded bg-light h-100">
+                                <div class="fw-bold text-success mb-2"><i class="bx bx-heart me-1"></i> Fase 2: Usia 0 - 6 Bulan</div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Nama Fase</label>
+                                    <input type="text" class="form-control form-control-sm" name="konten_hpk_fase2_title" id="p_hpk_fase2_title">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Tag Durasi Hari</label>
+                                    <input type="text" class="form-control form-control-sm" name="konten_hpk_fase2_tag" id="p_hpk_fase2_tag">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Rentang Usia</label>
+                                    <input type="text" class="form-control form-control-sm" name="konten_hpk_fase2_desc" id="p_hpk_fase2_desc">
+                                </div>
+                                <div>
+                                    <label class="form-label small fw-semibold">Poin Intervensi <span class="badge bg-label-info ms-1"><i class="bx bx-list-ul"></i> 1 baris per butir</span></label>
+                                    <textarea class="form-control form-control-sm" rows="5" name="konten_hpk_fase2_points" id="p_hpk_fase2_points" placeholder="Tuliskan 1 baris per butir (tekan Enter):&#10;Inisiasi Menyusu Dini (IMD) dalam 1 jam pertama&#10;Pemberian ASI Eksklusif murni tanpa makanan tambahan&#10;Pemberian kolostrum pertama sebagai antibodi alami"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fase 3 -->
+                        <div class="col-lg-4">
+                            <div class="p-3 border rounded bg-light h-100">
+                                <div class="fw-bold text-warning mb-2"><i class="bx bx-bowl-rice me-1"></i> Fase 3: Usia 6 - 24 Bulan</div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Nama Fase</label>
+                                    <input type="text" class="form-control form-control-sm" name="konten_hpk_fase3_title" id="p_hpk_fase3_title">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Tag Durasi Hari</label>
+                                    <input type="text" class="form-control form-control-sm" name="konten_hpk_fase3_tag" id="p_hpk_fase3_tag">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Rentang Usia</label>
+                                    <input type="text" class="form-control form-control-sm" name="konten_hpk_fase3_desc" id="p_hpk_fase3_desc">
+                                </div>
+                                <div>
+                                    <label class="form-label small fw-semibold">Poin Intervensi <span class="badge bg-label-info ms-1"><i class="bx bx-list-ul"></i> 1 baris per butir</span></label>
+                                    <textarea class="form-control form-control-sm" rows="5" name="konten_hpk_fase3_points" id="p_hpk_fase3_points" placeholder="Tuliskan 1 baris per butir (tekan Enter):&#10;Pemberian MP-ASI padat gizi kaya protein hewani&#10;Melanjutkan pemberian ASI hingga usia 2 tahun&#10;Pemberian Vitamin A dan pemantauan di Posyandu"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sticky Bottom Toolbar -->
+            <div class="card shadow-lg border mt-4 p-3 bg-white position-sticky bottom-0 z-3" style="border-radius: 0.5rem;">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <i class="bx bx-check-circle text-success fs-5"></i>
+                        <span>Pastikan untuk menekan <strong>Simpan Perubahan</strong> setelah memperbarui teks narasi.</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary btn-refresh-profil">
+                            <i class="bx bx-refresh me-1"></i> Muat Ulang
+                        </button>
+                        <button type="submit" class="btn btn-primary px-4 btn-save-profil">
+                            <i class="bx bx-save me-1"></i> Simpan Perubahan Profil
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

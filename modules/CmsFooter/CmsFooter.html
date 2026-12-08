@@ -1,0 +1,198 @@
+<div class="{{module_id_class}} cms-footer-module">
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <!-- Header Banner Standar -->
+        <div class="card bg-label-primary border-0 shadow-none mb-4">
+            <div class="card-body py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="avatar avatar-md bg-primary text-white rounded d-flex align-items-center justify-content-center">
+                        <i class="bx bx-map-pin fs-3"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="badge bg-primary text-white px-2 py-0.5 rounded-pill" style="font-size: 0.72rem;">Section 7 dari 7</span>
+                            <h5 class="fw-bold text-primary mb-0">Banner CTA, Kontak Instansi &amp; Footer Portal</h5>
+                        </div>
+                        <p class="text-muted mb-0 small">Kelola banner CTA bawah ke dashboard analitik, identitas kantor Pemkab Sleman, media sosial, tautan OPD, dan teks copyright.</p>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="./#beranda" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                        <i class="bx bx-globe me-1"></i> Lihat di Website
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <form id="form-footer">
+            <!-- Card 1: Banner CTA Geospasial -->
+            <div class="card shadow-sm border mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bx bx-pointer text-warning fs-4"></i>
+                        <span>Banner CTA Menuju Dashboard Geospasial</span>
+                    </h5>
+                    <small class="text-muted">Bagian banner ajakan interaktif tepat di atas footer portal.</small>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">Status Tampilan Banner CTA</label>
+                            <select class="form-select" name="konten_cta_tampil" id="f_cta_tampil">
+                                <option value="1">Tampilkan Banner CTA (Show)</option>
+                                <option value="0">Sembunyikan Banner CTA (Hide)</option>
+                            </select>
+                            <div class="form-text">Pilih apakah Banner CTA di atas footer ditampilkan atau disembunyikan pada halaman depan.</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Badge Lencana CTA</label>
+                            <input type="text" class="form-control" name="konten_cta_badge" id="f_cta_badge">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Judul Banner CTA</label>
+                            <input type="text" class="form-control" name="konten_cta_judul" id="f_cta_judul">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Uraian / Deskripsi Ajakan CTA</label>
+                            <textarea class="form-control" rows="2" name="konten_cta_deskripsi" id="f_cta_deskripsi"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Teks Tombol Aksi Utama</label>
+                            <input type="text" class="form-control" name="konten_cta_btn_text" id="f_cta_btn_text">
+                            <div class="form-text">Contoh: Buka Dashboard Data</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Tautan / URL Tombol Aksi</label>
+                            <input type="text" class="form-control" name="konten_cta_btn_url" id="f_cta_btn_url" placeholder="./dashboard">
+                            <div class="form-text">Contoh: ./dashboard atau https://...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Identitas Instansi & Kontak Sleman -->
+            <div class="card shadow-sm border mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bx bx-building-house text-primary fs-4"></i>
+                        <span>Identitas Pemerintah Daerah &amp; Kontak Resmi</span>
+                    </h5>
+                    <small class="text-muted">Profil instansi, alamat kantor bupati, nomor telepon, dan email.</small>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Nama Instansi Pemerintah</label>
+                            <input type="text" class="form-control" name="konten_footer_instansi" id="f_footer_instansi">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Tagline Portal Footer</label>
+                            <input type="text" class="form-control" name="konten_footer_tagline" id="f_footer_tagline">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Alamat Kantor Lengkap</label>
+                            <textarea class="form-control" rows="2" name="konten_footer_alamat" id="f_footer_alamat"></textarea>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Telepon Kantor</label>
+                            <input type="text" class="form-control" name="konten_footer_telepon" id="f_footer_telepon">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Nomor Fax</label>
+                            <input type="text" class="form-control" name="konten_footer_fax" id="f_footer_fax">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Alamat Email Resmi</label>
+                            <input type="email" class="form-control" name="konten_footer_email" id="f_footer_email">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Domain Website Resmi</label>
+                            <input type="text" class="form-control" name="konten_footer_website" id="f_footer_website">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Media Sosial & Layanan Terkait -->
+            <div class="card shadow-sm border mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bx bx-share-alt text-info fs-4"></i>
+                        <span>Media Sosial Resmi &amp; Tautan Layanan Sleman</span>
+                    </h5>
+                    <small class="text-muted">Tautan medsos dan daftar portal OPD terkait yang ditampilkan pada kolom footer kanan.</small>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold"><i class="bx bxl-twitter me-1"></i> Akun X / Twitter</label>
+                            <input type="text" class="form-control form-control-sm" name="konten_footer_social_tw" id="f_footer_social_tw">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold"><i class="bx bxl-facebook me-1"></i> Halaman Facebook</label>
+                            <input type="text" class="form-control form-control-sm" name="konten_footer_social_fb" id="f_footer_social_fb">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold"><i class="bx bxl-instagram me-1"></i> Akun Instagram</label>
+                            <input type="text" class="form-control form-control-sm" name="konten_footer_social_ig" id="f_footer_social_ig">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold"><i class="bx bxl-youtube me-1"></i> Channel YouTube</label>
+                            <input type="text" class="form-control form-control-sm" name="konten_footer_social_yt" id="f_footer_social_yt">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label fw-semibold">Tautan Layanan Terkait Sleman (Format: <code>Nama Layanan|URL</code> per baris)</label>
+                        <textarea class="form-control font-monospace small" rows="5" name="konten_footer_opd_links" id="f_footer_opd_links"></textarea>
+                        <div class="form-text">Contoh: JDIH Kabupaten Sleman|https://jdih.slemankab.go.id</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Disclaimer & Hak Cipta -->
+            <div class="card shadow-sm border mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bx bx-shield-quarter text-secondary fs-4"></i>
+                        <span>Disclaimer Hukum &amp; Hak Cipta (Copyright)</span>
+                    </h5>
+                    <small class="text-muted">Pernyataan kepemilikan dan batasan hukum pada baris terbawah halaman.</small>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label class="form-label fw-semibold mb-0">Pernyataan Disclaimer Hukum</label>
+                                <span class="badge bg-label-primary"><i class="bx bx-edit-alt"></i> Rich Text (CKEditor)</span>
+                            </div>
+                            <textarea class="form-control form-control-ckeditor-compact" rows="3" name="konten_footer_disclaimer" id="f_footer_disclaimer"></textarea>
+                            <small class="text-muted d-block mt-1"><i class="bx bx-info-circle me-1"></i> Mendukung format penekanan teks tebal/miring dan tautan hyperlink (misal ke halaman Kebijakan Privasi).</small>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Teks Hak Cipta (Copyright)</label>
+                            <input type="text" class="form-control" name="konten_footer_copyright" id="f_footer_copyright">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sticky Bottom Toolbar -->
+            <div class="card shadow-lg border mt-4 p-3 bg-white position-sticky bottom-0 z-3" style="border-radius: 0.5rem;">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <i class="bx bx-check-circle text-success fs-5"></i>
+                        <span>Pastikan untuk menekan <strong>Simpan Perubahan Footer</strong> setelah memperbarui data.</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary btn-refresh-footer">
+                            <i class="bx bx-refresh me-1"></i> Muat Ulang
+                        </button>
+                        <button type="submit" class="btn btn-primary px-4 btn-save-footer">
+                            <i class="bx bx-save me-1"></i> Simpan Perubahan Footer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

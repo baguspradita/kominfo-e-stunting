@@ -1,0 +1,435 @@
+<div class="{{module_id_class}} cms-inovasi-module">
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <!-- Header Banner Standar -->
+        <div class="card bg-label-primary border-0 shadow-none mb-4">
+            <div class="card-body py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="avatar avatar-md bg-primary text-white rounded d-flex align-items-center justify-content-center">
+                        <i class="bx bx-bulb fs-3"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="badge bg-primary text-white px-2 py-0.5 rounded-pill" style="font-size: 0.72rem;">Section 3: Inovasi Daerah</span>
+                            <h5 class="fw-bold text-primary mb-0">Inovasi Daerah Sleman &amp; Capaian Statistik</h5>
+                        </div>
+                        <p class="text-muted mb-0 small">Kelola program unggulan PECAH RANTING, 4 pilar fokus, 4 counter angka statistik, dan 6 inovasi kolaboratif.</p>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="./#inovasi-daerah" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                        <i class="bx bx-globe me-1"></i> Lihat di Website
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <form id="form-inovasi">
+            <!-- Card 1: PECAH RANTING & 4 Pilar -->
+            <div class="card shadow-sm border mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bx bx-award text-warning fs-4"></i>
+                        <span>Inovasi Unggulan: PECAH RANTING HIBURANE RAKYAT</span>
+                    </h5>
+                    <small class="text-muted">Pencegahan Rawan Stunting Hilangkan Gizi Buruk Tingkatkan Ekonomi Rakyat.</small>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Judul Section Inovasi</label>
+                            <input type="text" class="form-control" name="konten_section_inovasi_title" id="i_section_inovasi_title">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Sub-Judul Pengantar Section Inovasi</label>
+                            <input type="text" class="form-control" name="konten_section_inovasi_subtitle" id="i_section_inovasi_subtitle">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Badge Lencana Inovasi</label>
+                            <input type="text" class="form-control" name="konten_inovasi_flagship_badge" id="i_inovasi_flagship_badge">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Judul Utama Inovasi</label>
+                            <input type="text" class="form-control" name="konten_inovasi_flagship_title" id="i_inovasi_flagship_title">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Kepanjangan Akronim Inovasi</label>
+                            <input type="text" class="form-control" name="konten_inovasi_flagship_subtitle" id="i_inovasi_flagship_subtitle">
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label class="form-label fw-semibold mb-0">Deskripsi Program PECAH RANTING</label>
+                                <span class="badge bg-label-primary"><i class="bx bx-edit-alt"></i> Rich Text (CKEditor)</span>
+                            </div>
+                            <textarea class="form-control form-control-ckeditor-compact" rows="4" name="konten_inovasi_pecah_ranting_desc" id="i_inovasi_pecah_ranting_desc"></textarea>
+                            <small class="text-muted d-block mt-1"><i class="bx bx-info-circle me-1"></i> Mendukung format cetak tebal, miring, poin butir, dan tautan dokumen resmi.</small>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold text-navy mb-3"><i class="bx bx-columns me-1"></i> 4 Pilar Fokus Program PECAH RANTING</h6>
+                    <div class="row g-3">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="p-3 border rounded bg-light h-100">
+                                <span class="badge bg-primary mb-2">Pilar 1</span>
+                                <label class="form-label small fw-semibold d-block">Nama Pilar</label>
+                                <input type="text" class="form-control form-control-sm" name="konten_inovasi_pilar1_text" id="i_inovasi_pilar1_text">
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="p-3 border rounded bg-light h-100">
+                                <span class="badge bg-success mb-2">Pilar 2</span>
+                                <label class="form-label small fw-semibold d-block">Nama Pilar</label>
+                                <input type="text" class="form-control form-control-sm" name="konten_inovasi_pilar2_text" id="i_inovasi_pilar2_text">
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="p-3 border rounded bg-light h-100">
+                                <span class="badge bg-info mb-2">Pilar 3</span>
+                                <label class="form-label small fw-semibold d-block">Nama Pilar</label>
+                                <input type="text" class="form-control form-control-sm" name="konten_inovasi_pilar3_text" id="i_inovasi_pilar3_text">
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="p-3 border rounded bg-light h-100">
+                                <span class="badge bg-warning mb-2">Pilar 4</span>
+                                <label class="form-label small fw-semibold d-block">Nama Pilar</label>
+                                <input type="text" class="form-control form-control-sm" name="konten_inovasi_pilar4_text" id="i_inovasi_pilar4_text">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Indikator Statistik & Target Prevalensi 2 Skala -->
+            <div class="card shadow-sm border mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bx bx-bar-chart-alt-2 text-primary fs-4"></i>
+                        <span>Indikator Statistik & Target Prevalensi Sleman</span>
+                    </h5>
+                    <small class="text-muted">Statistik jumlah kader, wilayah cakupan, serta target prevalensi nasional dan Kabupaten Sleman.</small>
+                </div>
+                <div class="card-body pt-4">
+                    <!-- Baris Atas: 3 Counter Wilayah & Kader -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded text-center bg-light h-100">
+                                <label class="form-label small fw-semibold">Jumlah Kader TPK</label>
+                                <input type="text" class="form-control text-center fw-bold fs-5 text-primary mb-2 bg-white" name="konten_stat_tpk_jumlah" id="i_stat_tpk_jumlah">
+                                <label class="form-label small fw-semibold text-muted">Label Keterangan</label>
+                                <input type="text" class="form-control form-control-sm text-center bg-white" name="konten_stat_tpk_label" id="i_stat_tpk_label">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded text-center bg-light h-100">
+                                <label class="form-label small fw-semibold">Jumlah Kalurahan</label>
+                                <input type="text" class="form-control text-center fw-bold fs-5 text-primary mb-2 bg-white" name="konten_stat_kalurahan" id="i_stat_kalurahan">
+                                <label class="form-label small fw-semibold text-muted">Label Keterangan</label>
+                                <input type="text" class="form-control form-control-sm text-center bg-white" name="konten_stat_kalurahan_label" id="i_stat_kalurahan_label">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded text-center bg-light h-100">
+                                <label class="form-label small fw-semibold">Jumlah Kapanewon</label>
+                                <input type="text" class="form-control text-center fw-bold fs-5 text-warning mb-2 bg-white" name="konten_stat_kapanewon" id="i_stat_kapanewon">
+                                <label class="form-label small fw-semibold text-muted">Label Keterangan</label>
+                                <input type="text" class="form-control form-control-sm text-center bg-white" name="konten_stat_kapanewon_label" id="i_stat_kapanewon_label">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Baris Bawah: Target Prevalensi Stunting (2 Skala: Nasional & Sleman) -->
+                    <div class="border rounded p-3 bg-white">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="bx bx-target-lock text-success fs-4"></i>
+                            <div>
+                                <h6 class="mb-0 fw-bold text-navy">Target Prevalensi Stunting (2 Skala: Nasional & Kabupaten Sleman)</h6>
+                                <small class="text-muted">Kelola angka target, judul label, dan sub-keterangan untuk perbandingan skala nasional dan Sleman.</small>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <!-- Kolom Kiri: Skala Nasional -->
+                            <div class="col-md-6">
+                                <div class="p-3 border border-primary border-opacity-25 rounded bg-primary bg-opacity-10 text-center h-100">
+                                    <span class="badge bg-primary mb-2"><i class="bx bx-globe me-1"></i> Skala Nasional</span>
+                                    <label class="form-label small fw-semibold d-block">Angka Target Nasional</label>
+                                    <input type="text" class="form-control text-center fw-bold fs-5 text-primary mb-2 bg-white" name="konten_stat_target_nasional_angka" id="i_stat_target_nasional_angka" placeholder="0,00%">
+                                    <label class="form-label small fw-semibold d-block">Label Target</label>
+                                    <input type="text" class="form-control form-control-sm text-center mb-2 bg-white" name="konten_stat_target_nasional_label" id="i_stat_target_nasional_label" placeholder="Target Nasional">
+                                    <label class="form-label small fw-semibold d-block">Sub-Keterangan</label>
+                                    <input type="text" class="form-control form-control-sm text-center bg-white" name="konten_stat_target_nasional_sub" id="i_stat_target_nasional_sub" placeholder="Target Prevalensi Nasional">
+                                </div>
+                            </div>
+                            <!-- Kolom Kanan: Skala Kabupaten Sleman -->
+                            <div class="col-md-6">
+                                <div class="p-3 border border-success border-opacity-25 rounded bg-success bg-opacity-10 text-center h-100">
+                                    <span class="badge bg-success mb-2"><i class="bx bx-map-pin me-1"></i> Skala Kabupaten Sleman</span>
+                                    <label class="form-label small fw-semibold d-block">Angka Target Sleman</label>
+                                    <input type="text" class="form-control text-center fw-bold fs-5 text-success mb-2 bg-white" name="konten_stat_target_prevalensi" id="i_stat_target_prevalensi" placeholder="0,00%">
+                                    <label class="form-label small fw-semibold d-block">Label Target</label>
+                                    <input type="text" class="form-control form-control-sm text-center mb-2 bg-white" name="konten_stat_target_label" id="i_stat_target_label" placeholder="Target Sleman 2025">
+                                    <label class="form-label small fw-semibold d-block">Sub-Keterangan</label>
+                                    <input type="text" class="form-control form-control-sm text-center bg-white" name="konten_stat_target_sleman_sub" id="i_stat_target_sleman_sub" placeholder="Target Penurunan Stunting Sleman">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: 6 Inovasi Kolaboratif Sleman -->
+            <div class="card shadow-sm border mb-4">
+                <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                            <i class="bx bx-group text-info fs-4"></i>
+                            <span>6 Inovasi Kolaboratif Sleman</span>
+                        </h5>
+                        <small class="text-muted">Program aksi nyata lintas sektor Forkopimda, kalurahan, dan mitra CSR.</small>
+                    </div>
+                </div>
+                <div class="card-body pt-4">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Sub-Judul Seksi Inovasi Kolaboratif</label>
+                        <input type="text" class="form-control" name="konten_inovasi_kolaboratif_subtitle" id="i_inovasi_kolaboratif_subtitle">
+                    </div>
+
+                    <!-- Nav Pills Sub-Program 6 Inovasi Sleman -->
+                    <ul class="nav nav-pills nav-fill mb-3 bg-light p-2 rounded border" id="pillsInovasi" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-semibold py-2" id="tab-genting" data-bs-toggle="pill" data-bs-target="#pane-genting" type="button" role="tab">
+                                <i class="bx bx-heart me-1"></i> 1. GENTING
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold py-2" id="tab-aks" data-bs-toggle="pill" data-bs-target="#pane-aks" type="button" role="tab">
+                                <i class="bx bx-pulse me-1"></i> 2. AKS
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold py-2" id="tab-dashat" data-bs-toggle="pill" data-bs-target="#pane-dashat" type="button" role="tab">
+                                <i class="bx bx-bowl-rice me-1"></i> 3. DASHAT
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold py-2" id="tab-gambang" data-bs-toggle="pill" data-bs-target="#pane-gambang" type="button" role="tab">
+                                <i class="bx bx-line-chart me-1"></i> 4. GAMBANG
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold py-2" id="tab-getartala" data-bs-toggle="pill" data-bs-target="#pane-getartala" type="button" role="tab">
+                                <i class="bx bx-female me-1"></i> 5. GETARTALA
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold py-2" id="tab-pandu" data-bs-toggle="pill" data-bs-target="#pane-pandu" type="button" role="tab">
+                                <i class="bx bx-plus-medical me-1"></i> 6. PANDU TEMAN
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content border rounded p-4 bg-white" id="pillsInovasiContent">
+                        <!-- Tab 1: GENTING -->
+                        <div class="tab-pane fade show active" id="pane-genting" role="tabpanel">
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                <h6 class="fw-bold text-primary mb-0"><i class="bx bx-heart me-1"></i> Program 1: GENTING</h6>
+                                <span class="badge bg-label-primary px-3 py-1">Gerakan Orang Tua Asuh Cegah Stunting</span>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Nama Singkat Program</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_genting_name" id="i_inovasi_genting_name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Sub-Judul / Kepanjangan</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_genting_sub" id="i_inovasi_genting_sub">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Uraian Ringkas Program</label>
+                                    <textarea class="form-control" rows="3" name="konten_inovasi_genting_desc" id="i_inovasi_genting_desc"></textarea>
+                                    <small class="text-muted d-block mt-1"><i class="bx bx-info-circle me-1"></i> Rekomendasi: 180–240 karakter agar tinggi kartu tampilan publik tetap rapi dan simetris.</small>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        Tag Pills / Kata Kunci
+                                        <span class="badge bg-label-info ms-1"><i class="bx bx-tag"></i> Pisahkan dengan koma</span>
+                                    </label>
+                                    <input type="text" class="form-control" name="konten_inovasi_genting_tags" id="i_inovasi_genting_tags" placeholder="Contoh: Kemitraan CSR, PMT Hewani, ASN Peduli">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: AKS -->
+                        <div class="tab-pane fade" id="pane-aks" role="tabpanel">
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                <h6 class="fw-bold text-info mb-0"><i class="bx bx-pulse me-1"></i> Program 2: AKS</h6>
+                                <span class="badge bg-label-info px-3 py-1">Audit Kasus Stunting</span>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Nama Singkat Program</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_aks_name" id="i_inovasi_aks_name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Sub-Judul / Kepanjangan</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_aks_sub" id="i_inovasi_aks_sub">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Uraian Ringkas Program</label>
+                                    <textarea class="form-control" rows="3" name="konten_inovasi_aks_desc" id="i_inovasi_aks_desc"></textarea>
+                                    <small class="text-muted d-block mt-1"><i class="bx bx-info-circle me-1"></i> Rekomendasi: 180–240 karakter agar tinggi kartu tampilan publik tetap rapi dan simetris.</small>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        Tag Pills / Kata Kunci
+                                        <span class="badge bg-label-info ms-1"><i class="bx bx-tag"></i> Pisahkan dengan koma</span>
+                                    </label>
+                                    <input type="text" class="form-control" name="konten_inovasi_aks_tags" id="i_inovasi_aks_tags" placeholder="Contoh: Dokter Spesialis, Rekomendasi Klinis, Rujukan Kalurahan">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: DASHAT -->
+                        <div class="tab-pane fade" id="pane-dashat" role="tabpanel">
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                <h6 class="fw-bold text-success mb-0"><i class="bx bx-bowl-rice me-1"></i> Program 3: DASHAT</h6>
+                                <span class="badge bg-label-success px-3 py-1">Dapur Sehat Atasi Stunting</span>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Nama Singkat Program</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_dashat_name" id="i_inovasi_dashat_name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Sub-Judul / Kepanjangan</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_dashat_sub" id="i_inovasi_dashat_sub">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Uraian Ringkas Program</label>
+                                    <textarea class="form-control" rows="3" name="konten_inovasi_dashat_desc" id="i_inovasi_dashat_desc"></textarea>
+                                    <input type="hidden" name="konten_inovasi_pos_gizi_desc" id="i_inovasi_pos_gizi_desc">
+                                    <small class="text-muted d-block mt-1"><i class="bx bx-info-circle me-1"></i> Rekomendasi: 180–240 karakter agar tinggi kartu tampilan publik tetap rapi dan simetris.</small>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        Tag Pills / Kata Kunci
+                                        <span class="badge bg-label-info ms-1"><i class="bx bx-tag"></i> Pisahkan dengan koma</span>
+                                    </label>
+                                    <input type="text" class="form-control" name="konten_inovasi_dashat_tags" id="i_inovasi_dashat_tags" placeholder="Contoh: Pangan Lokal, Kampung KB, Gizi Seimbang">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 4: GAMBANG STUNTING -->
+                        <div class="tab-pane fade" id="pane-gambang" role="tabpanel">
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                <h6 class="fw-bold text-warning mb-0"><i class="bx bx-line-chart me-1"></i> Program 4: GAMBANG STUNTING</h6>
+                                <span class="badge bg-label-warning px-3 py-1">Gerakan Ajak Menimbang Balita</span>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Nama Singkat Program</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_gambang_name" id="i_inovasi_gambang_name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Sub-Judul / Kepanjangan</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_gambang_sub" id="i_inovasi_gambang_sub">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Uraian Ringkas Program</label>
+                                    <textarea class="form-control" rows="3" name="konten_inovasi_gambang_desc" id="i_inovasi_gambang_desc"></textarea>
+                                    <small class="text-muted d-block mt-1"><i class="bx bx-info-circle me-1"></i> Rekomendasi: 180–240 karakter agar tinggi kartu tampilan publik tetap rapi dan simetris.</small>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        Tag Pills / Kata Kunci
+                                        <span class="badge bg-label-info ms-1"><i class="bx bx-tag"></i> Pisahkan dengan koma</span>
+                                    </label>
+                                    <input type="text" class="form-control" name="konten_inovasi_gambang_tags" id="i_inovasi_gambang_tags" placeholder="Contoh: Door to Door, Cakupan D/S, Kader Aktif">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 5: GETARTALA -->
+                        <div class="tab-pane fade" id="pane-getartala" role="tabpanel">
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                <h6 class="fw-bold text-danger mb-0"><i class="bx bx-female me-1"></i> Program 5: GETARTALA</h6>
+                                <span class="badge bg-label-danger px-3 py-1">Gerakan Tanggulangi Anemia Remaja</span>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Nama Singkat Program</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_getartala_name" id="i_inovasi_getartala_name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Sub-Judul / Kepanjangan</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_getartala_sub" id="i_inovasi_getartala_sub">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Uraian Ringkas Program</label>
+                                    <textarea class="form-control" rows="3" name="konten_inovasi_getartala_desc" id="i_inovasi_getartala_desc"></textarea>
+                                    <small class="text-muted d-block mt-1"><i class="bx bx-info-circle me-1"></i> Rekomendasi: 180–240 karakter agar tinggi kartu tampilan publik tetap rapi dan simetris.</small>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        Tag Pills / Kata Kunci
+                                        <span class="badge bg-label-info ms-1"><i class="bx bx-tag"></i> Pisahkan dengan koma</span>
+                                    </label>
+                                    <input type="text" class="form-control" name="konten_inovasi_getartala_tags" id="i_inovasi_getartala_tags" placeholder="Contoh: Sekolah Sehat, TTD Rematri, Bebas Anemia">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 6: PANDU TEMAN -->
+                        <div class="tab-pane fade" id="pane-pandu" role="tabpanel">
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                <h6 class="fw-bold text-secondary mb-0"><i class="bx bx-plus-medical me-1"></i> Program 6: PANDU TEMAN</h6>
+                                <span class="badge bg-label-secondary px-3 py-1">ANC Terpadu Menuju Triple Eliminasi</span>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Nama Singkat Program</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_pandu_name" id="i_inovasi_pandu_name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Sub-Judul / Kepanjangan</label>
+                                    <input type="text" class="form-control" name="konten_inovasi_pandu_sub" id="i_inovasi_pandu_sub">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Uraian Ringkas Program</label>
+                                    <textarea class="form-control" rows="3" name="konten_inovasi_pandu_desc" id="i_inovasi_pandu_desc"></textarea>
+                                    <input type="hidden" name="konten_inovasi_pandu_teman_desc" id="i_inovasi_pandu_teman_desc">
+                                    <small class="text-muted d-block mt-1"><i class="bx bx-info-circle me-1"></i> Rekomendasi: 180–240 karakter agar tinggi kartu tampilan publik tetap rapi dan simetris.</small>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">
+                                        Tag Pills / Kata Kunci
+                                        <span class="badge bg-label-info ms-1"><i class="bx bx-tag"></i> Pisahkan dengan koma</span>
+                                    </label>
+                                    <input type="text" class="form-control" name="konten_inovasi_pandu_tags" id="i_inovasi_pandu_tags" placeholder="Contoh: 25 Puskesmas, Triple Eliminasi, USG Terpadu">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sticky Bottom Toolbar -->
+            <div class="card shadow-lg border mt-4 p-3 bg-white position-sticky bottom-0 z-3" style="border-radius: 0.5rem;">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <i class="bx bx-check-circle text-success fs-5"></i>
+                        <span>Pastikan untuk menekan <strong>Simpan Perubahan Inovasi</strong> setelah memperbarui data.</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary btn-refresh-inovasi">
+                            <i class="bx bx-refresh me-1"></i> Muat Ulang
+                        </button>
+                        <button type="submit" class="btn btn-primary px-4 btn-save-inovasi">
+                            <i class="bx bx-save me-1"></i> Simpan Perubahan Inovasi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

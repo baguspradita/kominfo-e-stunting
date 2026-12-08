@@ -1,0 +1,31 @@
+/* CmsHero module styles */
+.cms-hero-module .cms-hero-box {
+    background-color: #fbfcfe;
+    border: 1px solid #e7ecf2;
+    border-radius: 0.45rem;
+    padding: 1.1rem;
+    height: 100%;
+    transition: all 0.2s ease-in-out;
+}
+
+.cms-hero-module .cms-hero-box:hover {
+    border-color: #d2dbe5;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.cms-hero-module .nav-pills .nav-link {
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    color: #566a7f;
+    border-radius: 0.375rem;
+}
+
+.cms-hero-module .nav-pills .nav-link.active {
+    background-color: #696cff;
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(105, 108, 255, 0.4);
+}
+
+.cms-hero-module .img-thumbnail {
+    background-color: #f5f5f9;
+}

@@ -1,0 +1,266 @@
+<style>
+    .generated-crud .card-header {
+        gap: 1rem;
+    }
+
+    .generated-crud .table th {
+        color: #566a7f;
+        background: #f5f5f9;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .generated-crud .table td {
+        vertical-align: middle;
+    }
+
+    .generated-crud .dt-toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        margin-top: 0.5rem;
+    }
+
+    .generated-crud .dt-toolbar-actions .btn {
+        margin: 0 !important;
+        min-height: 32px;
+        padding: 0.375rem 0.75rem;
+        font-size: 0.8125rem;
+        line-height: 1.2;
+    }
+
+    .generated-crud .dataTables_length label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0;
+    }
+
+    .generated-crud .dataTables_length select {
+        width: auto;
+        min-width: 82px;
+        display: inline-block;
+        color: #566a7f;
+        background-color: #fff;
+    }
+
+    .generated-crud .btn-xs {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+
+    .generated-crud .btn-xs i {
+        font-size: 1rem;
+    }
+
+    .generated-crud .modal-body .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .generated-crud .dt-num-center {
+        text-align: center;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .generated-crud .dt-num-center.null-val {
+        color: #b4b7bd;
+    }
+
+    .capaian-indikator-table {
+        table-layout: fixed;
+        font-size: 0.8rem;
+    }
+
+    .capaian-indikator-table th, .capaian-indikator-table td {
+        padding: 0.3rem 0.2rem !important;
+        vertical-align: middle;
+    }
+
+    .capaian-indikator-table .col-aksi {
+        width: 130px !important;
+        text-align: center;
+        white-space: nowrap !important;
+    }
+
+    .capaian-indikator-table .col-kode {
+        width: 100px !important;
+    }
+
+    .capaian-indikator-table .col-indikator {
+        width: 250px !important;
+        white-space: normal !important;
+        word-break: break-word;
+    }
+
+    .capaian-indikator-table .col-satuan {
+        width: 70px !important;
+    }
+
+    .capaian-indikator-table .col-rumus {
+        width: 150px !important;
+        white-space: normal !important;
+        word-break: break-word;
+    }
+
+    .capaian-indikator-table .dt-num-center {
+        width: 50px !important;
+        text-align: center;
+    }
+
+
+</style>
+
+<div class="{{module_id_class}} generated-crud">
+
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h5 class="mb-0">Capaian Indikator</h5>
+                <small class="text-muted">Kelola capaian indikator per tahun dan rumus perhitungan.</small>
+            </div>
+        </div>
+        <div class="card-body px-3">
+            <div class="table-responsive">
+                <table id="datatable_fixed_column" class="table table-hover table-striped capaian-indikator-table" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th data-class="expand" style="width:35px">No</th>
+                            <th data-class="expand" class="col-aksi">Aksi</th>
+                            <th data-class="expand" class="col-kode">Kode Indikator</th>
+                            <th data-class="expand" class="col-indikator">Indikator</th>
+                            <th data-class="expand" class="col-satuan">Satuan</th>
+                            <th data-class="expand" class="col-rumus">Rumus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodiku"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="overlay">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: TAMBAH/EDIT CAPAIAN INDIKATOR                          -->
+    <!-- ============================================================ -->
+    <div id="myModal" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Data Capaian Indikator</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="form_input">
+                    <div class="modal-body">
+                        <input type="hidden" name="id">
+                        <div class="form-group">
+                            <label class="form-label"><strong>Urusan</strong></label>
+                            <div>
+                                <select class="form-select cbUrusan" name="id_urusan">
+                                    <option value="0">-- Pilih Urusan --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Kode Indikator</strong></label>
+                            <div>
+                                <input type="text" class="form-control kodeIndikator" name="kode_indikator" placeholder="Contoh: 02.01">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Indikator</strong></label>
+                            <div>
+                                <input type="text" class="form-control" name="indikator">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Satuan</strong></label>
+                            <div>
+                                <input type="text" class="form-control" name="satuan">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><strong>Keterangan</strong></label>
+                            <div>
+                                <textarea class="form-control" name="keterangan" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btSimpan btn btn-primary">Simpan</button>
+                        <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: LIHAT DATA PER BULAN                                  -->
+    <!-- ============================================================ -->
+    <div id="myModalViewData" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Lihat Data Per Bulan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form_input2">
+                        <input type="hidden" name="id">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>Kode Indikator</strong></label>
+                                <input type="text" class="form-control" readonly name="kode_indikator">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>Capaian Indikator</strong></label>
+                                <input type="text" class="form-control" readonly name="indikator">
+                            </div>
+                        </div>
+                    </form>
+                    <div class="header">
+                        <h6>Tabel data per bulan</h6>
+                    </div>
+                    <div class="table-responsive text-nowrap">
+                        <table id="tabel_data_bulan" class="table table-bordered table-striped" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Tahun</th>
+                                    <th>Jan</th>
+                                    <th>Feb</th>
+                                    <th>Mar</th>
+                                    <th>Aprl</th>
+                                    <th>Mei</th>
+                                    <th>Jun</th>
+                                    <th>Jul</th>
+                                    <th>Agt</th>
+                                    <th>Sept</th>
+                                    <th>Okt</th>
+                                    <th>Nov</th>
+                                    <th>Des</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

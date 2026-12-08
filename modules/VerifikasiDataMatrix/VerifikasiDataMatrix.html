@@ -1,0 +1,261 @@
+<style>
+    .generated-crud .card-header {
+        gap: 1rem;
+    }
+
+    .generated-crud .table th {
+        color: #566a7f;
+        background: #f5f5f9;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .generated-crud .table td {
+        vertical-align: middle;
+    }
+
+    .generated-crud .dt-toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        margin-top: 0.5rem;
+    }
+
+    .generated-crud .dt-toolbar-actions .btn {
+        margin: 0 !important;
+        min-height: 34px;
+        padding: 0.375rem 0.75rem;
+        font-size: 0.8125rem;
+        line-height: 1;
+    }
+
+    .generated-crud .dataTables_length label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0;
+    }
+
+    .generated-crud .dataTables_length select {
+        width: auto;
+        min-width: 82px;
+        display: inline-block;
+        color: #566a7f;
+        background-color: #fff;
+    }
+
+    .generated-crud .btn-xs {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+
+    .generated-crud .btn-xs i {
+        font-size: 1rem;
+    }
+    .verifikasi-data-matrix .th-format {
+        padding: 4px 6px;
+        background-color: #7ED5EB;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 0.75rem;
+    }
+
+    .verifikasi-data-matrix .matrix-wrap {
+        overflow: auto;
+        max-height: 70vh;
+    }
+
+    .verifikasi-data-matrix .matrix-wrap table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .verifikasi-data-matrix .matrix-wrap th,
+    .verifikasi-data-matrix .matrix-wrap td {
+        border: 1px solid #dee2e6;
+        padding: 2px;
+    }
+
+    .verifikasi-data-matrix .matrix-wrap td {
+        text-align: center;
+    }
+
+    .verifikasi-data-matrix .gender-input {
+        min-width: 70px;
+    }
+
+    .table-bordered2 {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    .table-bordered2 th:not([style*="text-align: left"]) {
+        background-color: #7ED5EB;
+        padding: 4px 6px;
+        font-size: 0.75rem;
+        text-align: center;
+        vertical-align: middle;
+        border: 1px solid #dee2e6;
+    }
+
+    .table-bordered2 th[style*="text-align: left"] {
+        background-color: transparent;
+        border: 1px solid #dee2e6;
+        padding: 4px 6px;
+        text-align: left !important;
+    }
+
+    .table-bordered2 td {
+        border: 1px solid #dee2e6;
+        padding: 4px;
+        text-align: center;
+    }
+
+    /* Filter bar: besarkan ukuran search & button (mirip FormatDatagenderFix) */
+    .verifikasi-data-matrix .filter-bar .form-select,
+    .verifikasi-data-matrix .filter-bar .form-control,
+    .verifikasi-data-matrix .filter-bar .input-group-text {
+        min-height: 34px;
+        line-height: 1;
+        padding: 0.375rem 0.75rem;
+    }
+
+    .verifikasi-data-matrix .filter-bar .btn {
+        min-height: 34px;
+        line-height: 1;
+        padding: 0.375rem 0.75rem;
+    }
+
+    /* Instansi dropdown di filter bar */
+    #cb-instansi-filter {
+        min-height: 34px;
+        line-height: 1;
+        padding: 0.375rem 0.75rem;
+    }
+
+    /* Buttons Tampil / Reset / Refresh */
+    .btTampil,
+    .btReset,
+    .btRefresh {
+        min-height: 34px;
+        line-height: 1;
+        padding: 0.375rem 0.75rem;
+    }
+
+    /* Length dropdown */
+    #cb-length-filter {
+        min-height: 34px;
+        line-height: 1;
+        padding: 0.375rem 0.75rem;
+    }
+</style>
+
+<div class="{{module_id_class}} verifikasi-data-matrix generated-crud">
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h5 class="mb-0">Verifikasi Data Matriks</h5>
+                <small class="text-muted">Verifikasi (kunci) matriks data stunting per wilayah dan tahun.</small>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row g-3 filter-bar mb-3">
+                <div class="col-md-12 d-flex align-items-end gap-2 flex-wrap">
+                            <!-- Tipe matriks wilayah dropdown (id lama dipertahankan utk CSS/JS) -->
+                            <div class="d-flex flex-column" id="instansi-group" style="min-width: 360px;">
+                                <label class="form-label mb-1"><strong>Tipe Matriks Wilayah</strong></label>
+                                <select id="cb-instansi-filter" class="form-select" style="min-height: 34px; line-height: 1; padding: 0.375rem 0.75rem;">
+                                    <option value="all">-- Semua Matriks --</option>
+                                    <option value="Kapanewon">Matriks Kapanewon</option>
+                                    <option value="Kalurahan">Matriks Kalurahan</option>
+                                </select>
+                            </div>
+                    <!-- Tampilkan & Reset -->
+                    <button type="button" class="btn btn-sm btn-primary d-flex align-items-center" id="btTampil" style="min-height: 34px; line-height: 1; padding: 0.375rem 0.75rem;">
+                        <i class="bx bx-show"></i> Tampilkan
+                    </button>
+                    <button type="button" class="btn btn-sm btn-secondary d-flex align-items-center" id="btReset" style="min-height: 34px; line-height: 1; padding: 0.375rem 0.75rem;">
+                        <i class="bx bx-reset"></i> Reset
+                    </button>
+                    <!-- Pagination + Refresh + Search di kanan -->
+                    <div class="d-flex align-items-center gap-2 ms-auto">
+                        <div class="d-flex align-items-center gap-2" id="datatable-length-fix"></div>
+                        <button type="button" class="btn btn-sm btn-warning d-flex align-items-center" id="btRefresh" style="min-height: 34px; line-height: 1; padding: 0.375rem 0.75rem;">
+                            <i class="bx bx-refresh"></i> Refresh
+                        </button>
+                        <div id="search-fix"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="table-container">
+                <table id="datatable_fixed_column" class="table table-hover table-striped" style="width:100%">
+                    <thead>
+                        <tr><th>No</th><th style="width:70px">Aksi</th><th>Judul Data Pilah</th><th>Instansi</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="overlay">
+        <i class="fa fa-refresh fa-spin"></i>
+    </div>
+
+    <!-- Modal Format Form -->
+    <div id="myModalFormatForm" class="modal fade" role="dialog" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title titleDataFormat">Format Data</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-horizontal" id="formDataFormat">
+                        <input type="hidden" name="id">
+<div class="row mb-2 align-items-center">
+                                <div class="col-md-4">
+                                    <select name="tahun" id="idTahun" class="form-select"></select>
+                                </div>
+                                <div id="operator-status-group" class="col-md-8" style="display: none;">
+                                    <div class="btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="operator_status" value="0" id="status-idle" autocomplete="off" disabled>
+                                        <label class="btn btn-outline-secondary" for="status-idle">Idle</label>
+                                        <input type="radio" class="btn-check" name="operator_status" value="1" id="status-progress" autocomplete="off" disabled>
+                                        <label class="btn btn-outline-primary" for="status-progress">Progress</label>
+                                        <input type="radio" class="btn-check" name="operator_status" value="2" id="status-complete" autocomplete="off" disabled>
+                                        <label class="btn btn-outline-success" for="status-complete">Selesai</label>
+                                    </div>
+                                </div>
+                                <div id="verified-warning" class="col-md-8" style="display: none;">
+                                    <div class="alert alert-warning alert-sm py-2 px-3 mb-0 w-100">
+                                        <i class="bx bx-error-circle"></i> <strong>Data sudah diverifikasi!</strong> Semua field tidak dapat diedit.
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="renderedFormat matrix-wrap"></div>
+                            <input type="hidden" name="kolom1" value="tahun">
+                            <hr>
+                            <div class="form-group" style="padding: 10px 20px;">
+                                <label style="cursor: pointer;">
+                                    <input type="checkbox" id="chkVerifikasi" style="transform: scale(1.5); margin-right: 10px;">
+                                    <strong>Verifikasi Data Matriks</strong> (Jika dicentang, data ini tidak dapat diubah lagi oleh operator)
+                                </label>
+                            </div>
+                        </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btSimpanDataFormat">Simpan</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

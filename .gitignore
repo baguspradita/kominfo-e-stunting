@@ -1,0 +1,84 @@
+# Local environment
+lib/server/config.localhost.php
+*.local.php
+.env
+.env.*
+
+# Runtime/user generated files
+upload/*
+!upload/.gitkeep
+!upload/.htaccess
+uploads/*
+!uploads/.gitkeep
+!uploads/**/.gitkeep
+!uploads/.htaccess
+!uploads/pdfs/view_dashboard.php
+/logs/
+/log/
+/cache/
+/tmp/
+/temp/
+!lib/Mustache/Cache/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Dependency/cache folders
+/node_modules/
+/vendor/
+composer.phar
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build/test artifacts
+coverage/
+dist/
+build/
+*.zip
+update-*/
+*.mp4
+*-still.png
+scripts/
+*.pdf
+/reports/*.pdf
+
+# Root mockup / temporary image assets
+/*.jpeg
+/*.jpg
+/*.png
+/*.webp
+
+# Storage & automated database backups
+storage/backups/*
+!storage/backups/.gitkeep
+!storage/backups/database/
+storage/backups/database/*
+!storage/backups/database/.gitkeep
+
+# Developer scratch / temporary testing scripts
+scratch/*
+!scratch/.gitkeep
+
+# Raw data dumps / Excel sources
+DATA */
+data */
+*.xlsx
+*.xls
+
+# Database dumps:
+*.sql.bak
+*.dump
+*.backup
+*.sql.gz
+basefw-sigas-export.sql
+basefw.sql
+!basefw-stunting.sql
+!migrations/*.sql
+

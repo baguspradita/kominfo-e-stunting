@@ -1,0 +1,98 @@
+<div class="{{module_id_class}} stunting-publikasi">
+    <style>
+        .stunting-publikasi .card-header { gap: 1rem; }
+        .stunting-publikasi .table th {
+            color: #566a7f; background: #f5f5f9; font-size: 0.75rem;
+            font-weight: 700; text-transform: uppercase;
+        }
+        .stunting-publikasi .table td { vertical-align: middle; }
+        .stunting-publikasi .dt-toolbar-actions {
+            display: flex; flex-wrap: wrap; gap: 0.375rem;
+        }
+    </style>
+
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h5 class="mb-0">Snapshot Dashboard Stunting (Arsip)</h5>
+                <small class="text-muted">Dashboard kini membaca LANGSUNG dari matriks (live). Tombol ini hanya menyimpan snapshot ke tabel arsip stunting_* untuk laporan periode.</small>
+            </div>
+            <div class="dt-toolbar-actions">
+                <button type="button" class="btn btn-sm btn-warning" data-aksi="refresh">
+                    <i class="bx bx-refresh"></i> Refresh
+                </button>
+                <button type="button" class="btn btn-sm btn-primary" data-aksi="publish-all">
+                    <i class="bx bx-save"></i> Simpan Snapshot Semua
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="pub-msg"></div>
+            <div id="lastPublishInfo" class="alert alert-secondary py-2 small" style="display:none"></div>
+            <table class="table table-hover table-striped w-100">
+                <thead>
+                    <tr>
+                        <th style="width:80px">Kode</th>
+                        <th>Judul Dataset</th>
+                        <th style="width:110px" class="text-center">Jumlah Sel</th>
+                        <th style="width:200px">Tahun Terverifikasi</th>
+                        <th style="width:120px" class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="ds-body"></tbody>
+            </table>
+        </div>
+        <div class="overlay">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h5 class="mb-0">Peta GeoJSON Wilayah</h5>
+                <small class="text-muted">Upload batas wilayah (FeatureCollection). Dashboard memakai versi tahun tertinggi; versi lama tersimpan sebagai arsip.</small>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label">Jenis</label>
+                    <select class="form-select form-select-sm gj-jenis">
+                        <option value="kapanewon">Kapanewon</option>
+                        <option value="kalurahan">Kalurahan</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Versi Tahun</label>
+                    <input type="number" class="form-control form-control-sm gj-versi" min="2000" max="2100">
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">File .json</label>
+                    <input type="file" class="form-control form-control-sm gj-file" accept=".json,application/json">
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-sm btn-warning w-100 gj-upload">
+                        <i class="bx bx-cloud-upload"></i> Upload
+                    </button>
+                </div>
+            </div>
+            <div class="gj-msg mt-2"></div>
+            <hr>
+            <table class="table table-sm w-100">
+                <thead>
+                    <tr>
+                        <th>Jenis</th>
+                        <th style="width:120px">Versi</th>
+                        <th style="width:120px">Features</th>
+                        <th style="width:180px">Update</th>
+                        <th style="width:90px" class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="gj-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>

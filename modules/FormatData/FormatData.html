@@ -1,0 +1,205 @@
+<style>
+    .format-data .th-format {
+        padding: 4px 6px;
+        background-color: #7ED5EB;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 0.75rem;
+    }
+
+    .format-data .matrix-wrap {
+        overflow: auto;
+        max-height: 70vh;
+    }
+
+    .format-data .matrix-wrap table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .format-data .matrix-wrap th,
+    .format-data .matrix-wrap td {
+        border: 1px solid #dee2e6;
+        padding: 2px;
+    }
+
+    .format-data .matrix-wrap td {
+        text-align: center;
+    }
+
+    .format-data .gender-input,
+    .format-data .gender-total,
+    .format-data .gender-persen {
+        min-width: 72px;
+        text-align: center;
+    }
+
+    .format-data .gender-total {
+        background-color: #f5f5f9;
+        font-weight: 600;
+    }
+
+    .format-data .gender-persen {
+        background-color: #f1f5f9 !important;
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    /* Field sudah terverifikasi (readonly) */
+    .format-data .gender-input[readonly] {
+        background-color: #f5f5f5 !important;
+        cursor: not-allowed !important;
+    }
+
+    .table-bordered2 {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    .table-bordered2 th:not([style*="text-align: left"]) {
+        background-color: #7ED5EB;
+        padding: 4px 6px;
+        font-size: 0.75rem;
+        text-align: center;
+        vertical-align: middle;
+        border: 1px solid #dee2e6;
+    }
+
+    .table-bordered2 th[style*="text-align: left"] {
+        background-color: transparent;
+        border: 1px solid #dee2e6;
+        padding: 4px 6px;
+        text-align: left !important;
+    }
+
+    .table-bordered2 td {
+        border: 1px solid #dee2e6;
+        padding: 4px;
+        text-align: center;
+    }
+
+    /* Filter bar: besarkan ukuran search & button */
+    .format-data .filter-bar .form-select,
+    .format-data .filter-bar .form-control {
+        min-height: 34px;
+        line-height: 1;
+        padding: 0.375rem 0.75rem;
+    }
+
+    .format-data .filter-bar .input-group-text {
+        min-height: 34px;
+        line-height: 1;
+    }
+
+    .format-data .filter-bar .btn {
+        min-height: 34px;
+        line-height: 1;
+        padding: 0.375rem 0.75rem;
+    }
+
+    /* Sembunyikan default DataTables l (length) dan f (filter);
+       row kosongnya ikut disembunyikan agar tidak menyisakan gap mb-3 di atas tabel */
+    #datatable_fixed_column_wrapper > .row {
+        display: none !important;
+    }
+</style>
+
+<div class="{{module_id_class}} format-data">
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h5 class="mb-0">Input Matriks Stunting</h5>
+                <small class="text-muted">Input dan koreksi matriks data stunting per wilayah (baris otomatis dari master kapanewon), tahun, dan kolom dinamis.</small>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row g-3 filter-bar mb-3">
+                <div class="col-md-12 d-flex align-items-end gap-2 flex-wrap">
+                    <!-- Tipe matriks wilayah dropdown -->
+                    <div class="d-flex flex-column" id="tipe-group" style="min-width: 360px;">
+                        <label class="form-label mb-1"><strong>Tipe Matriks Wilayah</strong></label>
+                        <select id="cbTipeWilayah" class="form-select" style="min-height: 34px; line-height: 1; padding: 0.375rem 0.75rem;">
+                            <option value="all">-- Semua Matriks --</option>
+                            <option value="Kapanewon">Matriks Kapanewon</option>
+                            <option value="Kalurahan">Matriks Kalurahan</option>
+                        </select>
+                    </div>
+                    <!-- Tampilkan & Reset -->
+                    <button type="button" class="btn btn-sm btn-primary d-flex align-items-center" id="btnTampil" style="min-height: 34px; line-height: 1; padding: 0.375rem 0.75rem;">
+                        <i class="bx bx-show"></i> Tampilkan
+                    </button>
+                    <button type="button" class="btn btn-sm btn-secondary d-flex align-items-center" id="btReset" style="min-height: 34px; line-height: 1; padding: 0.375rem 0.75rem;">
+                        <i class="bx bx-reset"></i> Reset
+                    </button>
+                    <!-- Pagination + Refresh + Search di kanan -->
+                    <div class="d-flex align-items-center gap-2 ms-auto">
+                        <div class="d-flex align-items-center gap-2" id="datatable-length-fix"></div>
+                        <button type="button" class="btn btn-sm btn-warning d-flex align-items-center" id="btRefresh" style="min-height: 34px; line-height: 1; padding: 0.375rem 0.75rem;">
+                            <i class="bx bx-refresh"></i> Refresh
+                        </button>
+                        <div id="search-fix"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="table-container">
+                <table id="datatable_fixed_column" class="table table-hover table-striped" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th style="width:70px">Aksi</th>
+                            <th>Header Matriks</th>
+                            <th>Instansi</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="overlay">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <div id="myModalFormatForm" class="modal fade" role="dialog" tabindex="-1">
+            <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title titleDataFormat">Format Data</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form class="form-horizontal" id="formDataFormat">
+                            <input type="hidden" name="id">
+                            <div class="row mb-2 align-items-center">
+                                <div class="col-md-4">
+                                    <select name="tahun" id="idTahun" class="form-select">
+                                    </select>
+                                </div>
+                                <div class="col-md-8 d-flex align-items-center gap-2 flex-wrap">
+                                    <button type="button" class="btn btn-sm btn-outline-primary d-flex align-items-center" id="btTemplateCsv" disabled>
+                                        <i class="bx bx-download"></i> Download Template CSV
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-success d-flex align-items-center" id="btImportCsv" disabled>
+                                        <i class="bx bx-upload"></i> Import CSV / Excel
+                                    </button>
+                                    <input type="file" id="fileImportCsv" accept=".csv, .xlsx, .xls, text/csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" style="display:none">
+                                    <span class="text-muted small">Template mengikuti tahun yang dipilih di dropdown; mendukung berkas <strong>.csv</strong> dan <strong>.xlsx</strong> (Excel asli); sel kosong saat impor tidak menimpa data lama.</span>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="renderedFormat matrix-wrap"></div>
+                            <input type="hidden" name="kolom1" value="tahun">
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary btSimpanDataFormat">
+                            <i class="bx bx-save"></i> Simpan
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

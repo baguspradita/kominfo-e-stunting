@@ -1,0 +1,179 @@
+<div class="{{module_id_class}} cms-regulasi-module">
+    <div class="container-xxl flex-grow-1 container-p-y">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1"><span class="text-muted fw-light">Konten Publik /</span> Dasar Hukum &amp; Regulasi</h4>
+                <p class="text-muted mb-0 small">Kelola payung hukum percepatan penurunan stunting (Perpres, Perda, Perbup, SK Bupati) dan tautan JDIH.</p>
+            </div>
+            <div>
+                <button type="button" class="btn btn-primary btn-add-regulasi">
+                    <i class="bx bx-plus me-1"></i> Tambah Regulasi
+                </button>
+            </div>
+        </div>
+
+        <!-- Card Pengaturan Header Seksi Regulasi -->
+        <div class="card shadow-sm border mb-4">
+            <div class="card-header bg-white border-bottom py-3">
+                <h5 class="card-title mb-0 d-flex align-items-center gap-2">
+                    <i class="bx bx-heading text-primary fs-4"></i>
+                    <span>Pengaturan Header Seksi Regulasi</span>
+                </h5>
+                <small class="text-muted">Kelola badge, judul utama, dan narasi pengantar seksi regulasi di landing page.</small>
+            </div>
+            <div class="card-body pt-3">
+                <form id="form-header-regulasi">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Badge Header</label>
+                            <input type="text" name="regulasi_badge_header" id="regulasi_badge_header" class="form-control" placeholder="JDIH Kabupaten Sleman" required>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold">Judul Header</label>
+                            <input type="text" name="regulasi_title_header" id="regulasi_title_header" class="form-control" placeholder="10 Payung Hukum &amp; Kebijakan Resmi Pemerintah Kabupaten Sleman" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Subjudul / Deskripsi Header</label>
+                            <textarea name="regulasi_subtitle_header" id="regulasi_subtitle_header" class="form-control" rows="2" placeholder="Dasar hukum terintegrasi yang menjamin komitmen penganggaran daerah, konvergensi lintas sektor, dan kepastian perlindungan 1.000 HPK." required></textarea>
+                        </div>
+                    </div>
+                    <div class="text-end mt-3">
+                        <button type="submit" class="btn btn-primary btn-save-header-regulasi">
+                            <i class="bx bx-save me-1"></i> Simpan Header Regulasi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0 d-flex align-items-center gap-2">
+                    <i class="bx bx-book-bookmark text-primary fs-4"></i>
+                    <span>Daftar Regulasi &amp; Dasar Hukum Resmi</span>
+                </h5>
+                <span class="badge bg-label-primary rounded-pill cms-total-badge">Memuat...</span>
+            </div>
+            <div class="card-body pt-3">
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle" id="table-regulasi" width="100%">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="70" class="text-center">No / Urut</th>
+                                <th>Nama Regulasi &amp; Pokok Kebijakan</th>
+                                <th width="150" class="text-center">Jenis Regulasi</th>
+                                <th width="110" class="text-center">JDIH Link</th>
+                                <th width="70" class="text-center">Urutan</th>
+                                <th width="90" class="text-center">Status</th>
+                                <th width="100" class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form Regulasi -->
+    <div class="modal fade" id="modal-regulasi" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <form id="form-regulasi">
+                    <div class="modal-header border-bottom">
+                        <div>
+                            <h5 class="modal-title mb-1" id="modal-regulasi-title">Form Dasar Hukum &amp; Regulasi</h5>
+                            <small class="text-muted">Isi nomor/nama kebijakan, tentang, ringkasan materi, serta tautan portal JDIH.</small>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body py-3">
+                        <input type="hidden" name="id" id="regulasi_id">
+
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">Nomor Urut <span class="text-danger">*</span></label>
+                                <input type="text" name="nomor_urut" id="regulasi_nomor_urut" class="form-control" placeholder="Contoh: 01" required>
+                                <div class="form-text">Label nomor urut (#01, #02).</div>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label fw-bold">Jenis Regulasi <span class="text-danger">*</span></label>
+                                <select name="jenis_regulasi" id="regulasi_jenis" class="form-select" required>
+                                    <option value="Peraturan Daerah">Peraturan Daerah (Perda)</option>
+                                    <option value="Peraturan Bupati">Peraturan Bupati (Perbup)</option>
+                                    <option value="Keputusan Bupati">Keputusan Bupati (SK Bupati)</option>
+                                    <option value="Peraturan Presiden">Peraturan Presiden (Perpres)</option>
+                                    <option value="Undang-Undang">Undang-Undang (UU)</option>
+                                    <option value="Peraturan Menteri">Peraturan Menteri (Permen)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Warna Badge</label>
+                                <select name="badge_class" id="regulasi_badge_class" class="form-select">
+                                    <option value="bg-success-subtle text-success">Hijau (Perda)</option>
+                                    <option value="bg-primary-subtle text-primary">Biru (Perbup)</option>
+                                    <option value="bg-warning-subtle text-warning-emphasis">Kuning (SK Bupati)</option>
+                                    <option value="bg-primary text-white">Biru Solid (Nasional)</option>
+                                    <option value="bg-secondary-subtle text-secondary">Abu-abu</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Nama / Nomor Regulasi <span class="text-danger">*</span></label>
+                                <input type="text" name="nama_regulasi" id="regulasi_nama" class="form-control" placeholder="Contoh: Peraturan Daerah Kabupaten Sleman Nomor 10 Tahun 2024" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Tentang <span class="text-danger">*</span></label>
+                                <input type="text" name="tentang" id="regulasi_tentang" class="form-control" placeholder="Contoh: Penyelenggaraan Percepatan Penurunan Stunting Terintegrasi" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Ringkasan / Poin Kebijakan</label>
+                                <textarea name="ringkasan" id="regulasi_ringkasan" class="form-control" rows="3" placeholder="Tuliskan pokok-pokok kebijakan atau kewenangan yang diatur..."></textarea>
+                            </div>
+
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold">URL Tautan Portal JDIH / Berkas</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bx bx-link"></i></span>
+                                    <input type="text" name="url_jdih" id="regulasi_url_jdih" class="form-control" placeholder="https://jdih.slemankab.go.id/produk-hukum/...">
+                                </div>
+                                <div class="form-text">Tautan langsung ke naskah resmi di JDIH.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Urutan Tampil</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bx bx-sort"></i></span>
+                                    <input type="number" name="urutan" id="regulasi_urutan" class="form-control" value="0">
+                                </div>
+                                <div class="form-text">Angka urutan tampilan.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex flex-wrap gap-4 mt-2">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" name="is_national" id="regulasi_is_national" value="1">
+                                        <label class="form-check-label fw-semibold" for="regulasi_is_national">Banner Rujukan Nasional (Perpres)</label>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" name="aktif" id="regulasi_aktif" value="1" checked>
+                                        <label class="form-check-label fw-semibold" for="regulasi_aktif">Aktif (Tampilkan di Portal)</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light py-2">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                            <i class="bx bx-x me-1"></i> Batal
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-save-regulasi">
+                            <i class="bx bx-save me-1"></i> Simpan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
